@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A directory of useful AI websites and tools.">
+    <title>AI Universe — Discover AI Tools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#"><span class="brand-icon">✦</span> AI Universe</a>
+        <nav>
+            <a href="#tools">Explore</a>
+            <a href="#about">About</a>
+        </nav>
+        <a class="submit-link" href="#tools">Explore tools ↗</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-badge"><span class="live-dot"></span> YOUR AI TOOL DIRECTORY</div>
+            <h1>One universe.<br><span>Endless possibilities.</span></h1>
+            <p class="hero-copy">Discover useful AI websites for chatting, creating, coding, learning, and getting things done.</p>
+            <a class="hero-button" href="#tools">Explore AI tools <span>↓</span></a>
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-star star-one">✦</div>
+            <div class="hero-star star-two">✧</div>
+        </section>
+
+        <section class="directory" id="tools">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE DIRECTORY</p>
+                    <h2>Find your next favourite tool</h2>
+                </div>
+                <p class="tool-count"><strong id="toolCount">0</strong> tools listed</p>
+            </div>
+
+            <div class="search-wrap">
+                <span class="search-icon">⌕</span>
+                <input id="searchInput" type="search" placeholder="Search AI tools... e.g. ChatGPT, image, coding" autocomplete="off">
+                <kbd>SEARCH</kbd>
+            </div>
+
+            <div class="filters" id="filters">
+                <button class="filter active" data-category="all">✦ All tools</button>
+                <button class="filter" data-category="chat">💬 Chatbots</button>
+                <button class="filter" data-category="image">🎨 Image</button>
+                <button class="filter" data-category="video">🎬 Video</button>
+                <button class="filter" data-category="coding">💻 Coding</button>
+                <button class="filter" data-category="productivity">⚡ Productivity</button>
+                <button class="filter" data-category="audio">🎧 Audio</button>
+                <button class="filter" data-category="learning">📚 Learning</button>
+            </div>
+
+            <div class="tools-grid" id="toolsGrid" aria-live="polite"></div>
+            <p class="empty-message" id="emptyMessage" hidden>No tools found. Try another search.</p>
+        </section>
+
+        <section class="about" id="about">
+            <div class="about-symbol">✦</div>
+            <div>
+                <p class="eyebrow">ABOUT THIS PROJECT</p>
+                <h2>Your shortcut to the world of AI.</h2>
+                <p>AI Universe brings useful AI websites together in one simple directory. Choose a category, find a tool, and open its official website. Some tools may require an account or paid plan.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a class="brand" href="#"><span class="brand-icon">✦</span> AI Universe</a>
+        <p>Made for curious minds. Always keep exploring.</p>
+        <a href="#tools">Back to top ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
