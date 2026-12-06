@@ -1,205 +1,603 @@
-// AI UNIVERSE — shared interactions and directory data
+
+/* =========================================
+   AI UNIVERSE — MAIN JAVASCRIPT
+   Directory | Search | Filters | Compare
+   Navigation | Dynamic Counters
+========================================= */
+
+/* 1. AI TOOL DIRECTORY */
 
 const tools = [
-  {name:"ChatGPT",category:"chat",icon:"✳",description:"Ask questions, write, learn, and brainstorm.",url:"https://chatgpt.com/"},
-  {name:"Claude",category:"chat",icon:"✴",description:"An AI assistant for writing, analysis, and ideas.",url:"https://claude.ai/"},
-  {name:"Google Gemini",category:"chat",icon:"✦",description:"Google's AI assistant for everyday tasks.",url:"https://gemini.google.com/"},
-  {name:"Microsoft Copilot",category:"chat",icon:"◈",description:"An AI assistant from Microsoft.",url:"https://copilot.microsoft.com/"},
-  {name:"Perplexity",category:"chat",icon:"⌕",description:"AI-powered answers with web sources.",url:"https://www.perplexity.ai/"},
-  {name:"Poe",category:"chat",icon:"☷",description:"Explore different AI bots in one place.",url:"https://poe.com/"},
-  {name:"DeepSeek",category:"chat",icon:"◉",description:"Chat with DeepSeek AI models.",url:"https://chat.deepseek.com/"},
-  {name:"Kimi",category:"chat",icon:"🌙",description:"AI assistant for research, questions, and long documents.",url:"https://www.kimi.com/"},
-  {name:"Mistral Le Chat",category:"chat",icon:"✺",description:"Chat with Mistral's AI assistant.",url:"https://chat.mistral.ai/"},
-  {name:"Midjourney",category:"image",icon:"🎨",description:"Create artistic images from text prompts.",url:"https://www.midjourney.com/"},
-  {name:"Leonardo AI",category:"image",icon:"🖼",description:"Generate images and creative visual assets.",url:"https://leonardo.ai/"},
-  {name:"Ideogram",category:"image",icon:"✍",description:"Generate images, including designs with text.",url:"https://ideogram.ai/"},
-  {name:"Adobe Firefly",category:"image",icon:"🔥",description:"Adobe's generative AI creative tools.",url:"https://firefly.adobe.com/"},
-  {name:"Microsoft Designer",category:"image",icon:"💠",description:"Create designs and images with AI.",url:"https://designer.microsoft.com/"},
-  {name:"Playground",category:"image",icon:"🌈",description:"AI image creation and editing workspace.",url:"https://playground.com/"},
-  {name:"Runway",category:"video",icon:"🎬",description:"AI tools for video generation and editing.",url:"https://runwayml.com/"},
-  {name:"Kling AI",category:"video",icon:"🎞",description:"Generate videos from text and images.",url:"https://klingai.com/"},
-  {name:"Pika",category:"video",icon:"📽",description:"Create and transform videos with AI.",url:"https://pika.art/"},
-  {name:"Luma AI",category:"video",icon:"🌌",description:"Explore AI video and 3D creation tools.",url:"https://lumalabs.ai/"},
-  {name:"Synthesia",category:"video",icon:"🗣",description:"Create videos with AI presenters.",url:"https://www.synthesia.io/"},
-  {name:"GitHub",category:"coding",icon:"🐙",description:"Host code and collaborate on projects.",url:"https://github.com/"},
-  {name:"GitHub Copilot",category:"coding",icon:"🤖",description:"AI coding assistance in your editor.",url:"https://github.com/features/copilot"},
-  {name:"Cursor",category:"coding",icon:"⌘",description:"A code editor with built-in AI features.",url:"https://cursor.com/"},
-  {name:"Replit",category:"coding",icon:"🧩",description:"Code, build, and deploy projects online.",url:"https://replit.com/"},
-  {name:"Bolt",category:"coding",icon:"⚡",description:"Build web apps from natural-language prompts.",url:"https://bolt.new/"},
-  {name:"v0",category:"coding",icon:"▲",description:"Generate user interfaces with AI.",url:"https://v0.dev/"},
-  {name:"Notion AI",category:"productivity",icon:"▤",description:"Organize notes, docs, and team work.",url:"https://www.notion.so/product/ai"},
-  {name:"Gamma",category:"productivity",icon:"▧",description:"Create presentations and documents with AI.",url:"https://gamma.app/"},
-  {name:"Canva",category:"productivity",icon:"🪄",description:"Design presentations, graphics, and more.",url:"https://www.canva.com/"},
-  {name:"Zapier",category:"productivity",icon:"🔗",description:"Connect apps and automate workflows.",url:"https://zapier.com/"},
-  {name:"ElevenLabs",category:"audio",icon:"🎙",description:"AI voice generation and text-to-speech.",url:"https://elevenlabs.io/"},
-  {name:"Suno",category:"audio",icon:"🎵",description:"Create music with AI.",url:"https://suno.com/"},
-  {name:"Udio",category:"audio",icon:"🎧",description:"Explore AI music creation.",url:"https://www.udio.com/"},
-  {name:"Adobe Podcast",category:"audio",icon:"🎚",description:"AI tools for spoken-audio enhancement.",url:"https://podcast.adobe.com/"},
-  {name:"NotebookLM",category:"learning",icon:"📓",description:"Research and learn from your own sources.",url:"https://notebooklm.google.com/"},
-  {name:"Khan Academy",category:"learning",icon:"📚",description:"Free learning resources and lessons.",url:"https://www.khanacademy.org/"},
-  {name:"DeepLearning.AI",category:"learning",icon:"🧠",description:"Learn about AI and machine learning.",url:"https://www.deeplearning.ai/"},
-  {name:"Hugging Face",category:"learning",icon:"🤗",description:"Explore AI models, datasets, and demos.",url:"https://huggingface.co/"}
+    // CHAT AI
+    { name: "ChatGPT", category: "chat", icon: "🤖", pricing: "Freemium", description: "An all-round AI assistant for writing, research, learning, coding and everyday tasks.", use: "General AI", url: "https://chatgpt.com" },
+    { name: "Claude", category: "chat", icon: "🧠", pricing: "Freemium", description: "An AI assistant known for writing, reasoning, document analysis and coding.", use: "Writing & reasoning", url: "https://claude.ai" },
+    { name: "Google Gemini", category: "chat", icon: "✨", pricing: "Freemium", description: "Google's AI assistant for research, writing, brainstorming and multimodal tasks.", use: "Research", url: "https://gemini.google.com" },
+    { name: "Microsoft Copilot", category: "chat", icon: "Ⓜ️", pricing: "Freemium", description: "An AI assistant connected with Microsoft's ecosystem and productivity tools.", use: "Productivity", url: "https://copilot.microsoft.com" },
+    { name: "Perplexity", category: "chat", icon: "🔎", pricing: "Freemium", description: "An AI-powered search and answer engine that provides sources for research.", use: "AI search", url: "https://www.perplexity.ai" },
+    { name: "Poe", category: "chat", icon: "💬", pricing: "Freemium", description: "A platform for accessing and exploring different AI models and bots.", use: "Multiple models", url: "https://poe.com" },
+    { name: "DeepSeek", category: "chat", icon: "🌊", pricing: "Free access", description: "An AI assistant offering reasoning, general chat and coding capabilities.", use: "Reasoning & coding", url: "https://www.deepseek.com" },
+    { name: "Kimi", category: "chat", icon: "🌙", pricing: "Freemium", description: "An AI assistant designed for long-context conversations, research and document work.", use: "Long documents", url: "https://www.kimi.com" },
+    { name: "Mistral Le Chat", category: "chat", icon: "🌀", pricing: "Freemium", description: "Mistral's AI assistant for everyday questions, writing and productivity.", use: "General AI", url: "https://chat.mistral.ai" },
+
+    // IMAGE AI
+    { name: "Midjourney", category: "image", icon: "🎨", pricing: "Paid plans", description: "An AI image generator known for artistic and visually detailed creations.", use: "Art & images", url: "https://www.midjourney.com" },
+    { name: "Leonardo AI", category: "image", icon: "🖼️", pricing: "Freemium", description: "Creates AI images and visual assets with a range of creative controls.", use: "Image creation", url: "https://leonardo.ai" },
+    { name: "Ideogram", category: "image", icon: "🔤", pricing: "Freemium", description: "An AI image generator useful for designs that include readable text.", use: "Text in images", url: "https://ideogram.ai" },
+    { name: "Adobe Firefly", category: "image", icon: "🔥", pricing: "Freemium", description: "Adobe's generative AI tools for creating and editing visual content.", use: "Design & editing", url: "https://firefly.adobe.com" },
+    { name: "Microsoft Designer", category: "image", icon: "💠", pricing: "Freemium", description: "AI-assisted graphic design and image creation from Microsoft.", use: "Graphic design", url: "https://designer.microsoft.com" },
+    { name: "Playground", category: "image", icon: "🌈", pricing: "Freemium", description: "An AI image creation platform for experimenting with visual ideas.", use: "Creative images", url: "https://playground.com" },
+
+    // VIDEO AI
+    { name: "Runway", category: "video", icon: "🎬", pricing: "Freemium", description: "AI-powered video generation and editing tools for creative projects.", use: "Video generation", url: "https://runwayml.com" },
+    { name: "Kling AI", category: "video", icon: "🎥", pricing: "Freemium", description: "An AI video generation platform for creating clips from prompts and images.", use: "AI video", url: "https://klingai.com" },
+    { name: "Pika", category: "video", icon: "⚡", pricing: "Freemium", description: "Creates and transforms short videos using generative AI.", use: "Short videos", url: "https://pika.art" },
+    { name: "Luma AI", category: "video", icon: "🌌", pricing: "Freemium", description: "AI tools for generating videos and working with visual media.", use: "Video & 3D", url: "https://lumalabs.ai" },
+    { name: "Synthesia", category: "video", icon: "🗣️", pricing: "Paid plans", description: "Creates presenter-style videos using AI avatars and generated narration.", use: "Avatar videos", url: "https://www.synthesia.io" },
+
+    // CODING AI
+    { name: "GitHub", category: "coding", icon: "🐙", pricing: "Free & paid", description: "A platform for hosting code, managing repositories and collaborating on projects.", use: "Code hosting", url: "https://github.com" },
+    { name: "GitHub Copilot", category: "coding", icon: "🤝", pricing: "Free & paid", description: "An AI coding assistant that helps explain, write and complete code.", use: "Coding assistant", url: "https://github.com/features/copilot" },
+    { name: "Cursor", category: "coding", icon: "⌨️", pricing: "Free & paid", description: "An AI-powered code editor designed to help developers work with code.", use: "AI code editor", url: "https://cursor.com" },
+    { name: "Replit", category: "coding", icon: "🧩", pricing: "Free & paid", description: "An online development environment for writing, running and sharing projects.", use: "Online coding", url: "https://replit.com" },
+    { name: "Bolt", category: "coding", icon: "⚡", pricing: "Freemium", description: "Build and prototype web applications through natural-language instructions.", use: "Web apps", url: "https://bolt.new" },
+    { name: "v0", category: "coding", icon: "▲", pricing: "Freemium", description: "An AI tool for generating user interfaces and frontend code.", use: "UI generation", url: "https://v0.app" },
+
+    // PRODUCTIVITY AI
+    { name: "Notion AI", category: "productivity", icon: "📓", pricing: "Paid options", description: "AI features for notes, documents, summaries and workspace productivity.", use: "Notes & planning", url: "https://www.notion.com/product/ai" },
+    { name: "Gamma", category: "productivity", icon: "📊", pricing: "Freemium", description: "Creates presentations, documents and visual content with AI assistance.", use: "Presentations", url: "https://gamma.app" },
+    { name: "Canva", category: "productivity", icon: "🪄", pricing: "Freemium", description: "A visual design platform with AI-assisted tools for creative work.", use: "Design", url: "https://www.canva.com" },
+    { name: "Zapier", category: "productivity", icon: "🔗", pricing: "Free & paid", description: "Connects apps and automates workflows with little or no code.", use: "Automation", url: "https://zapier.com" },
+
+    // AUDIO AI
+    { name: "ElevenLabs", category: "audio", icon: "🎙️", pricing: "Freemium", description: "AI tools for voice generation, text-to-speech and audio production.", use: "AI voices", url: "https://elevenlabs.io" },
+    { name: "Suno", category: "audio", icon: "🎵", pricing: "Freemium", description: "Generates songs and musical ideas from text prompts.", use: "Music creation", url: "https://suno.com" },
+    { name: "Udio", category: "audio", icon: "🎧", pricing: "Freemium", description: "An AI music generation platform for creating original musical ideas.", use: "Music creation", url: "https://udio.com" },
+    { name: "Adobe Podcast", category: "audio", icon: "🎚️", pricing: "Free & paid", description: "AI-assisted tools for improving speech recordings and podcasts.", use: "Audio cleanup", url: "https://podcast.adobe.com" },
+
+    // LEARNING AI
+    { name: "NotebookLM", category: "learning", icon: "📚", pricing: "Free access", description: "A research assistant that works with sources you provide.", use: "Study & research", url: "https://notebooklm.google.com" },
+    { name: "Khan Academy", category: "learning", icon: "🎓", pricing: "Free access", description: "An educational platform offering lessons and learning resources.", use: "Education", url: "https://www.khanacademy.org" },
+    { name: "DeepLearning.AI", category: "learning", icon: "🧑‍🏫", pricing: "Free & paid", description: "Courses and resources for learning artificial intelligence and machine learning.", use: "AI courses", url: "https://www.deeplearning.ai" },
+    { name: "Hugging Face", category: "learning", icon: "🤗", pricing: "Free & paid", description: "A community and platform for exploring machine-learning models and datasets.", use: "AI models", url: "https://huggingface.co" }
 ];
 
-const categoryLabels = {chat:"Chatbot",image:"Image",video:"Video",coding:"Coding",productivity:"Productivity",audio:"Audio",learning:"Learning"};
+
+/* 2. CATEGORY NAMES */
+
+const categoryLabels = {
+    chat: "Chat AI",
+    image: "Image AI",
+    video: "Video AI",
+    coding: "Coding AI",
+    productivity: "Productivity",
+    audio: "Audio AI",
+    learning: "Learning AI"
+};
+
+
+/* 3. DYNAMIC COUNTERS */
+
+function updateCounters() {
+    const count = tools.length;
+    const categories = Object.keys(categoryLabels).length;
+
+    const counterIds = [
+        "toolCount",
+        "homeToolCount",
+        "homeToolCountStats"
+    ];
+
+    counterIds.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = count;
+    });
+
+    const categoryIds = [
+        "categoryCount",
+        "homeCategoryCount",
+        "homeCategoryCountStats"
+    ];
+
+    categoryIds.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.textContent = String(categories).padStart(2, "0");
+        }
+    });
+}
+
+
+/* 4. DIRECTORY ELEMENTS */
+
 const toolsGrid = document.getElementById("toolsGrid");
 const searchInput = document.getElementById("searchInput");
 const filters = document.getElementById("filters");
-const toolCount = document.getElementById("toolCount");
 const resultCount = document.getElementById("resultCount");
 const emptyMessage = document.getElementById("emptyMessage");
+
 let selectedCategory = "all";
 
-function createToolCard(tool){
-  const card=document.createElement("article"); card.className="tool-card";
-  const top=document.createElement("div"); top.className="card-top";
-  const icon=document.createElement("div"); icon.className="tool-icon"; icon.textContent=tool.icon;
-  const category=document.createElement("span"); category.className="category-label"; category.textContent=categoryLabels[tool.category]||tool.category;
-  top.append(icon,category);
-  const title=document.createElement("h3"); title.textContent=tool.name;
-  const description=document.createElement("p"); description.textContent=tool.description;
-  const link=document.createElement("a"); link.className="visit-link"; link.href=tool.url; link.textContent="Visit website ↗";
-  card.append(top,title,description,link); return card;
+
+/* 5. CREATE TOOL CARD */
+
+function createToolCard(tool) {
+    const card = document.createElement("article");
+    card.className = "tool-card";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    const icon = document.createElement("span");
+    icon.className = "tool-icon";
+    icon.textContent = tool.icon;
+
+    const category = document.createElement("span");
+    category.className = "category-label";
+    category.textContent = categoryLabels[tool.category];
+
+    top.append(icon, category);
+
+    const title = document.createElement("h3");
+    title.textContent = tool.name;
+
+    const description = document.createElement("p");
+    description.textContent = tool.description;
+
+    const meta = document.createElement("div");
+    meta.className = "tool-meta";
+
+    const pricing = document.createElement("span");
+    pricing.className = "pricing-badge";
+    pricing.textContent = tool.pricing;
+
+    const use = document.createElement("span");
+    use.className = "use-tag";
+    use.textContent = tool.use;
+
+    meta.append(pricing, use);
+
+    const link = document.createElement("a");
+    link.className = "visit-link";
+    link.href = tool.url;
+    link.textContent = "Visit website →";
+    link.setAttribute("aria-label", `Visit ${tool.name}`);
+
+    // External websites open in the same tab.
+    card.append(top, title, description, meta, link);
+
+    return card;
 }
 
-function renderTools(){
-  if(!toolsGrid || !searchInput) return;
-  const query=searchInput.value.trim().toLowerCase();
-  const filtered=tools.filter(tool=>{
-    const categoryMatch=selectedCategory==="all" || tool.category===selectedCategory;
-    const searchable=`${tool.name} ${tool.description} ${tool.category}`.toLowerCase();
-    return categoryMatch && searchable.includes(query);
-  });
-  toolsGrid.replaceChildren();
-  filtered.forEach(tool=>toolsGrid.appendChild(createToolCard(tool)));
-  if(toolCount) toolCount.textContent=tools.length;
-  if(resultCount) resultCount.textContent=filtered.length;
-  if(emptyMessage) emptyMessage.hidden=filtered.length!==0;
+
+/* 6. RENDER DIRECTORY */
+
+function renderTools() {
+    if (!toolsGrid) return;
+
+    const query = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
+
+    const filteredTools = tools.filter(tool => {
+        const matchesCategory =
+            selectedCategory === "all" ||
+            tool.category === selectedCategory;
+
+        const searchableText = [
+            tool.name,
+            tool.description,
+            tool.category,
+            categoryLabels[tool.category],
+            tool.use,
+            tool.pricing
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchableText.includes(query);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    toolsGrid.replaceChildren();
+
+    filteredTools.forEach(tool => {
+        toolsGrid.appendChild(createToolCard(tool));
+    });
+
+    if (resultCount) {
+        resultCount.textContent = filteredTools.length;
+    }
+
+    if (emptyMessage) {
+        emptyMessage.hidden = filteredTools.length !== 0;
+    }
+
+    const totalElement = document.getElementById("toolCount");
+    if (totalElement) totalElement.textContent = tools.length;
+
+    document.querySelectorAll("[data-category]").forEach(button => {
+        const active = button.dataset.category === selectedCategory;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+    });
 }
 
-if(filters){
-  filters.addEventListener("click",event=>{
-    const button=event.target.closest("button[data-category]");
-    if(!button) return;
-    selectedCategory=button.dataset.category;
-    filters.querySelectorAll(".filter").forEach(item=>item.classList.toggle("active",item===button));
+
+/* 7. SEARCH */
+
+if (searchInput) {
+    searchInput.addEventListener("input", renderTools);
+}
+
+
+/* 8. CATEGORY FILTERS */
+
+if (filters) {
+    filters.addEventListener("click", event => {
+        const button = event.target.closest("[data-category]");
+
+        if (!button) return;
+
+        selectedCategory = button.dataset.category || "all";
+        renderTools();
+    });
+}
+
+
+/* 9. CLEAR SEARCH */
+
+const clearSearch = document.getElementById("clearSearch");
+const resetFilters = document.getElementById("resetFilters");
+
+function resetDirectory() {
+    selectedCategory = "all";
+
+    if (searchInput) {
+        searchInput.value = "";
+    }
+
     renderTools();
-  });
-}
-if(searchInput) searchInput.addEventListener("input",renderTools);
 
-const resetFilters=document.getElementById("resetFilters");
-if(resetFilters){
-  resetFilters.addEventListener("click",()=>{
-    selectedCategory="all";
-    if(searchInput) searchInput.value="";
-    if(filters) filters.querySelectorAll(".filter").forEach(item=>item.classList.toggle("active",item.dataset.category==="all"));
-    renderTools();
-  });
-}
-
-// Support direct category links, e.g. directory.html?category=coding
-if(toolsGrid){
-  const requestedCategory=new URLSearchParams(window.location.search).get("category");
-  if(requestedCategory && categoryLabels[requestedCategory]){
-    selectedCategory=requestedCategory;
-    const activeFilter=filters?.querySelector(`[data-category="${requestedCategory}"]`);
-    if(activeFilter){
-      filters.querySelectorAll(".filter").forEach(item=>item.classList.toggle("active",item===activeFilter));
+    if (searchInput) {
+        searchInput.focus();
     }
-  }
-  renderTools();
 }
 
-// Comparison content: broad editorial guidance, not a live benchmark.
-const assistantInfo={
-  chatgpt:{name:"ChatGPT",url:"https://chatgpt.com/",icon:"✳",best:"General assistance, learning, brainstorming and a wide range of tasks.",strengths:"Versatile assistant with tools for writing, explanations, analysis and creative work.",limits:"Quality depends on the model, prompt and available features."},
-  claude:{name:"Claude",url:"https://claude.ai/",icon:"✴",best:"Writing, document analysis and detailed explanations.",strengths:"Often useful for long-form writing, careful analysis and working with lengthy text.",limits:"Available features and usage limits depend on the plan."},
-  gemini:{name:"Google Gemini",url:"https://gemini.google.com/",icon:"✦",best:"General assistance and tasks connected to Google's ecosystem.",strengths:"Useful for multimodal tasks and integration with supported Google services.",limits:"Some features depend on account, region and subscription."},
-  deepseek:{name:"DeepSeek",url:"https://chat.deepseek.com/",icon:"◉",best:"Reasoning, mathematics and programming-related questions.",strengths:"Offers models designed for reasoning and coding tasks.",limits:"Model performance and available features can change between versions."},
-  kimi:{name:"Kimi",url:"https://www.kimi.com/",icon:"🌙",best:"Working with long documents, research and information.",strengths:"Useful for processing substantial amounts of text and research material.",limits:"Features and access may vary by region and account."},
-  perplexity:{name:"Perplexity",url:"https://www.perplexity.ai/",icon:"⌕",best:"Web research and finding answers with sources.",strengths:"Designed around searching the web and presenting source links.",limits:"Check original sources, especially for important information."},
-  copilot:{name:"Microsoft Copilot",url:"https://copilot.microsoft.com/",icon:"◈",best:"General assistance and supported Microsoft-related workflows.",strengths:"Connects with Microsoft's ecosystem and offers general AI assistance.",limits:"Available integrations depend on the account and subscription."},
-  mistral:{name:"Mistral Le Chat",url:"https://chat.mistral.ai/",icon:"✺",best:"General AI assistance, writing and technical questions.",strengths:"Provides access to Mistral AI assistants and models.",limits:"Capabilities vary depending on the selected model."}
+if (clearSearch) {
+    clearSearch.addEventListener("click", resetDirectory);
+}
+
+if (resetFilters) {
+    resetFilters.addEventListener("click", resetDirectory);
+}
+
+
+/* 10. CATEGORY FROM URL */
+
+const params = new URLSearchParams(window.location.search);
+const requestedCategory = params.get("category");
+
+if (requestedCategory && (
+    requestedCategory === "all" ||
+    Object.prototype.hasOwnProperty.call(categoryLabels, requestedCategory)
+)) {
+    selectedCategory = requestedCategory;
+}
+
+
+/* 11. AI COMPARISON INFORMATION */
+
+const comparisonData = {
+    "ChatGPT": {
+        icon: "🤖",
+        best: "Versatile everyday assistance",
+        strengths: "General questions, writing, learning, coding and a broad range of tasks.",
+        limitation: "The quality of answers can vary by task and model version.",
+        url: "https://chatgpt.com"
+    },
+    "Claude": {
+        icon: "🧠",
+        best: "Writing and detailed reasoning",
+        strengths: "Long-form writing, document analysis, explanations and coding assistance.",
+        limitation: "Features and availability depend on the plan and region.",
+        url: "https://claude.ai"
+    },
+    "Gemini": {
+        icon: "✨",
+        best: "Google ecosystem and multimodal work",
+        strengths: "Research, multimodal tasks and integration with supported Google services.",
+        limitation: "Available features can differ across products and plans.",
+        url: "https://gemini.google.com"
+    },
+    "DeepSeek": {
+        icon: "🌊",
+        best: "Reasoning and coding tasks",
+        strengths: "Reasoning-focused conversations, problem solving and programming help.",
+        limitation: "Check important answers independently, as with any AI assistant.",
+        url: "https://www.deepseek.com"
+    },
+    "Kimi": {
+        icon: "🌙",
+        best: "Long-context and document tasks",
+        strengths: "Working with long documents, research and extended conversations.",
+        limitation: "Language support and features may vary by task.",
+        url: "https://www.kimi.com"
+    },
+    "Perplexity": {
+        icon: "🔎",
+        best: "Source-based web research",
+        strengths: "Finding information online and presenting answers with source links.",
+        limitation: "Always open and verify the original sources for important research.",
+        url: "https://www.perplexity.ai"
+    },
+    "Microsoft Copilot": {
+        icon: "Ⓜ️",
+        best: "Microsoft ecosystem",
+        strengths: "Assistance with everyday tasks and supported Microsoft services.",
+        limitation: "Some integrations and features require eligible plans.",
+        url: "https://copilot.microsoft.com"
+    },
+    "Mistral Le Chat": {
+        icon: "🌀",
+        best: "General AI assistance",
+        strengths: "Writing, questions, reasoning and productivity tasks.",
+        limitation: "Available tools and model choices can change.",
+        url: "https://chat.mistral.ai"
+    }
 };
-const taskGuidance={
-  general:["General tasks","For everyday questions, compare answer quality, usefulness and ease of use."],
-  study:["Studying and learning","Look for clear explanations, step-by-step teaching, useful examples and the ability to work with study material."],
-  research:["Research","Prioritise source links, document handling, accurate summaries and the ability to verify information."],
-  writing:["Writing","Compare clarity, organisation, tone control, editing ability and how well each assistant follows instructions."],
-  coding:["Coding and programming","Compare code explanations, debugging help, language support and the quality of suggested solutions."],
-  creative:["Creative work","Compare idea generation, flexibility and how well each assistant follows your creative direction."]
-};
 
-const assistantOptions=document.getElementById("assistantOptions");
-const compareMessage=document.getElementById("compareMessage");
-const compareButton=document.getElementById("compareButton");
-const comparisonResults=document.getElementById("comparisonResults");
-const compareTask=document.getElementById("compareTask");
 
-if(assistantOptions){
-  assistantOptions.addEventListener("change",event=>{
-    if(!event.target.matches('input[type="checkbox"]')) return;
-    const checked=assistantOptions.querySelectorAll('input[type="checkbox"]:checked');
-    if(checked.length>3){
-      event.target.checked=false;
-      if(compareMessage) compareMessage.textContent="You can select a maximum of three assistants.";
-    }else if(compareMessage){compareMessage.textContent="";}
-  });
+/* 12. COMPARISON BUILDER */
+
+const compareForm = document.querySelector(".compare-builder");
+const compareResults = document.querySelector(".comparison-results");
+const compareMessage = document.querySelector(".form-message");
+const taskSelect = document.querySelector(".task-select");
+
+function getSelectedAssistants() {
+    return Array.from(
+        document.querySelectorAll(
+            '.assistant-option input:checked'
+        )
+    ).map(input => input.value);
 }
 
-function makeComparisonCard(item){
-  const card=document.createElement("article"); card.className="comparison-card";
-  const heading=document.createElement("h3"); heading.textContent=`${item.icon} ${item.name}`;
-  card.appendChild(heading);
-  [["Best for",item.best],["Strengths",item.strengths],["Limitations",item.limits]].forEach(([label,value])=>{
-    const h=document.createElement("h4"); h.textContent=label;
-    const p=document.createElement("p"); p.textContent=value;
-    card.append(h,p);
-  });
-  const link=document.createElement("a"); link.className="visit-link"; link.href=item.url; link.textContent="Visit official website ↗";
-  card.appendChild(link); return card;
+function getTaskGuidance(task, assistants) {
+    const taskNames = {
+        writing: "Writing",
+        coding: "Coding",
+        research: "Research",
+        learning: "Learning",
+        reasoning: "Reasoning",
+        general: "General assistance"
+    };
+
+    const descriptions = {
+        writing: "For writing, compare clarity, tone, editing quality and how well each assistant follows your instructions.",
+        coding: "For coding, compare correctness, explanations, debugging ability and whether the code works in your environment.",
+        research: "For research, compare source quality, accuracy, citations and how easy it is to verify the information.",
+        learning: "For learning, compare how clearly each assistant explains concepts and adapts to your level.",
+        reasoning: "For reasoning, compare the logic, accuracy and consistency of the answers.",
+        general: "For general use, compare answer quality, usefulness, speed and ease of use."
+    };
+
+    return {
+        title: taskNames[task] || "General assistance",
+        description: descriptions[task] || descriptions.general
+    };
 }
 
-if(compareButton){
-  compareButton.addEventListener("click",()=>{
-    if(!assistantOptions || !comparisonResults) return;
-    const selected=[...assistantOptions.querySelectorAll('input[type="checkbox"]:checked')]
-      .map(input=>assistantInfo[input.dataset.assistant || input.value]).filter(Boolean);
-    comparisonResults.replaceChildren();
-    if(selected.length<2){
-      if(compareMessage) compareMessage.textContent="Please select at least two assistants.";
-      return;
+function createComparisonCard(name) {
+    const data = comparisonData[name];
+    if (!data) return null;
+
+    const card = document.createElement("article");
+    card.className = "comparison-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `${data.icon} ${name}`;
+
+    const bestHeading = document.createElement("h4");
+    bestHeading.textContent = "Best suited for";
+
+    const bestText = document.createElement("p");
+    bestText.textContent = data.best;
+
+    const strengthsHeading = document.createElement("h4");
+    strengthsHeading.textContent = "Strengths";
+
+    const strengthsText = document.createElement("p");
+    strengthsText.textContent = data.strengths;
+
+    const limitsHeading = document.createElement("h4");
+    limitsHeading.textContent = "Things to consider";
+
+    const limitsText = document.createElement("p");
+    limitsText.textContent = data.limitation;
+
+    const link = document.createElement("a");
+    link.className = "visit-link";
+    link.href = data.url;
+    link.textContent = "Visit website →";
+
+    card.append(
+        heading,
+        bestHeading,
+        bestText,
+        strengthsHeading,
+        strengthsText,
+        limitsHeading,
+        limitsText,
+        link
+    );
+
+    return card;
+}
+
+function runComparison() {
+    if (!compareResults) return;
+
+    const selected = getSelectedAssistants();
+    const task = taskSelect ? taskSelect.value : "general";
+
+    if (selected.length < 2) {
+        if (compareMessage) {
+            compareMessage.textContent = "Please select at least 2 AI assistants.";
+        }
+        return;
     }
-    if(selected.length>3){
-      if(compareMessage) compareMessage.textContent="Please select no more than three assistants.";
-      return;
+
+    if (selected.length > 3) {
+        if (compareMessage) {
+            compareMessage.textContent = "Please select no more than 3 assistants.";
+        }
+        return;
     }
-    if(compareMessage) compareMessage.textContent="";
-    const [taskTitle,taskDescription]=taskGuidance[compareTask?.value || "general"] || taskGuidance.general;
-    const guidance=document.createElement("div"); guidance.className="compare-guidance";
-    const gh=document.createElement("h3"); gh.textContent=`Your task: ${taskTitle}`;
-    const gp=document.createElement("p"); gp.textContent=taskDescription;
-    guidance.append(gh,gp); comparisonResults.appendChild(guidance);
-    selected.forEach(item=>comparisonResults.appendChild(makeComparisonCard(item)));
-    const note=document.createElement("p"); note.className="comparison-note";
-    note.textContent="This is a general feature overview, not a live benchmark or guaranteed ranking. AI features and availability can change; check provider websites for current details.";
-    comparisonResults.appendChild(note);
-    document.getElementById("resultsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
-  });
+
+    if (compareMessage) {
+        compareMessage.textContent = "";
+    }
+
+    compareResults.replaceChildren();
+
+    const guidance = getTaskGuidance(task, selected);
+
+    const guidanceCard = document.createElement("div");
+    guidanceCard.className = "compare-guidance";
+
+    const guidanceTitle = document.createElement("h3");
+    guidanceTitle.textContent = `Comparing for: ${guidance.title}`;
+
+    const guidanceText = document.createElement("p");
+    guidanceText.textContent = guidance.description;
+
+    guidanceCard.append(guidanceTitle, guidanceText);
+    compareResults.appendChild(guidanceCard);
+
+    selected.forEach(name => {
+        const card = createComparisonCard(name);
+        if (card) compareResults.appendChild(card);
+    });
+
+    const note = document.createElement("p");
+    note.className = "comparison-note";
+    note.textContent =
+        "There is no universal winner. The best assistant depends on your task, the model version, your instructions and your own results. Try the same prompt in each tool before choosing.";
+
+    compareResults.appendChild(note);
+
+    const resultsSection = document.querySelector(".results-section");
+    if (resultsSection) {
+        resultsSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
 
-// Mobile navigation
-document.querySelectorAll(".menu-toggle").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const nav=button.parentElement.querySelector(".nav-links");
-    const open=nav.classList.toggle("open");
-    button.setAttribute("aria-expanded",String(open));
-    button.textContent=open?"✕":"☰";
-  });
+if (compareForm) {
+    const submitButton = compareForm.querySelector(".compare-submit");
+
+    if (submitButton) {
+        submitButton.addEventListener("click", runComparison);
+    }
+}
+
+
+/* 13. LIMIT COMPARISON SELECTION TO THREE */
+
+document.querySelectorAll(".assistant-option input").forEach(input => {
+    input.addEventListener("change", () => {
+        const selected = getSelectedAssistants();
+
+        if (selected.length > 3) {
+            input.checked = false;
+
+            if (compareMessage) {
+                compareMessage.textContent = "You can compare up to 3 assistants at a time.";
+            }
+        } else if (compareMessage) {
+            compareMessage.textContent = "";
+        }
+    });
 });
 
-// Current year in all footers
-document.querySelectorAll(".current-year").forEach(node=>node.textContent=new Date().getFullYear());
 
-/* MOBILE NAVIGATION PRIORITY FIX */
+/* 14. MOBILE NAVIGATION */
+
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+function closeNavigation() {
+    if (!menuToggle || !navLinks) return;
+
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+}
+
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeNavigation);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeNavigation();
+        }
+    });
+
+    document.addEventListener("click", event => {
+        const clickedInsideNav =
+            navLinks.contains(event.target) ||
+            menuToggle.contains(event.target);
+
+        if (!clickedInsideNav) {
+            closeNavigation();
+        }
+    });
+}
+
+
+/* 15. KEYBOARD SHORTCUT */
+
+document.addEventListener("keydown", event => {
+    const target = event.target;
+
+    const isTyping =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target.isContentEditable;
+
+    if (
+        event.key === "/" &&
+        !isTyping &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        searchInput
+    ) {
+        event.preventDefault();
+        searchInput.focus();
+    }
+});
+
+
+/* 16. FOOTER YEAR */
+
+document.querySelectorAll("#year").forEach(element => {
+    element.textContent = new Date().getFullYear();
+});
+
+
+/* 17. START WEBSITE */
+
+updateCounters();
+renderTools();
