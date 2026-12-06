@@ -201,3 +201,34 @@ document.querySelectorAll(".menu-toggle").forEach(button=>{
 
 // Current year in all footers
 document.querySelectorAll(".current-year").forEach(node=>node.textContent=new Date().getFullYear());
+
+/* MOBILE NAVIGATION PRIORITY FIX */
+@media (max-width: 900px) {
+
+    .topbar .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .topbar .nav-cta {
+        display: none;
+    }
+
+    .topbar .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 14px 0 8px;
+    }
+
+    .topbar .nav-links.open {
+        display: flex;
+    }
+
+    .topbar .nav-links a {
+        padding: 12px 8px;
+        border-top: 1px solid var(--border);
+    }
+}
