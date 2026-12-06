@@ -1,218 +1,79 @@
-\# Student Management System 🎓
+# ✦ AI Universe — Discover the World of AI
 
+**One Universe. Endless Possibilities.**
 
+AI Universe is a centralized directory of Artificial Intelligence tools and platforms designed to make discovering useful AI resources easier. Instead of searching across the internet for different AI services, users can explore multiple platforms from one simple and organized website.
 
-A simple Java-based Student Management System that helps users manage student records through a menu-based console application.
+From AI chatbots and image generators to coding assistants, productivity tools, video creators, and learning platforms, AI Universe brings everything together in one place.
 
+## 🚀 Features
 
+- **AI Tool Directory:** Explore a collection of popular AI platforms.
+- **Smart Search:** Find tools quickly by searching their names, descriptions, or categories.
+- **Category Filters:** Browse tools according to their purpose.
+- **Clean Interface:** Modern dark-themed design with a simple layout.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile screens.
+- **Direct Access:** Visit the official websites of listed AI platforms.
 
-\## 📌 About the Project
+## 📂 Categories
 
+AI Universe organizes tools into seven categories:
 
+| Category | Description |
+|---|---|
+| 💬 Chatbots | AI assistants and conversational platforms |
+| 🎨 Image | AI image generation and design |
+| 🎬 Video | AI video creation and editing |
+| 💻 Coding | Programming and development assistants |
+| ⚡ Productivity | Tools for work and automation |
+| 🎧 Audio | AI voice and music platforms |
+| 📚 Learning | Educational and research resources |
 
-This project is developed using Java. It allows users to add, view, search, update, and delete student records. It also calculates average marks, assigns grades, and identifies the student with the highest marks.
+## 🛠️ Technologies Used
 
+- **HTML5** — Website structure
+- **CSS3** — Styling, layout, animations, and responsiveness
+- **JavaScript** — Search functionality, category filtering, and dynamic tool cards
 
-
-\## ✨ Features
-
-
-
-\- Add new students
-
-\- Display all student records
-
-\- Search students by ID
-
-\- Update student information
-
-\- Delete student records
-
-\- Calculate average marks
-
-\- Identify the top student
-
-\- Automatic grade calculation
-
-\- Simple menu-based interface
-
-
-
-\## 🛠️ Technologies Used
-
-
-
-\- Java
-
-\- Object-Oriented Programming (OOP)
-
-\- ArrayList
-
-\- Scanner Class
-
-
-
-\## 📂 Project Structure
-
-
+## 📁 Project Structure
 
 ```text
-
-Student-Management-System/
-
+AI-Universe/
 │
-
-├── StudentManagementSystem.java
-
+├── index.html
+├── style.css
+├── script.js
 └── README.md
-
 ```
 
+## 💻 Run Locally
 
+You can run this project on your computer in a few simple steps:
 
-\## ▶️ How to Run
-
-
-
-1\. Install Java JDK on your computer.
-
-2\. Download or clone this repository.
-
-3\. Open the project in IntelliJ IDEA, VS Code, or NetBeans.
-
-4\. Open the terminal in the project folder.
-
-5\. Compile the program:
-
-
+1. Clone this repository:
 
 ```bash
-
-javac StudentManagementSystem.java
-
+git clone https://github.com/abdulhadii-codes/Ai-universe.git
 ```
 
-
-
-6\. Run the program:
-
-
+2. Open the project folder:
 
 ```bash
-
-java StudentManagementSystem
-
+cd Ai-universe
 ```
 
+3. Open `index.html` in your browser.
 
+No additional installation or dependencies are required.
 
-\## 📋 Available Options
+## 🎯 Project Goals
 
+The main goal of AI Universe is to create a convenient starting point for anyone interested in Artificial Intelligence.
 
+This project also serves as a practical learning experience in front-end web development, JavaScript DOM manipulation, Git, and GitHub.
 
-| Option | Function |
+## 🔮 Future Improvements
 
-|---|---|
-
-| 1 | Add Student |
-
-| 2 | Display All Students |
-
-| 3 | Search Student |
-
-| 4 | Update Student |
-
-| 5 | Delete Student |
-
-| 6 | Calculate Average Marks |
-
-| 7 | Show Top Student |
-
-| 8 | Exit |
-
-
-
-\## 📊 Grade System
-
-
-
-| Marks | Grade |
-
-|---|---|
-
-| 90–100 | A+ |
-
-| 80–89 | A |
-
-| 70–79 | B |
-
-| 60–69 | C |
-
-| 50–59 | D |
-
-| Below 50 | F |
-
-
-
-\## ⚠️ Note
-
-
-
-Student records are stored temporarily in an ArrayList. All records are lost when the program closes.
-
-
-
-\## 🎯 Learning Objectives
-
-
-
-This project helps beginners understand:
-
-
-
-\- Java Classes and Objects
-
-\- Methods
-
-\- Constructors
-
-\- Inheritance-free OOP fundamentals
-
-\- Loops and Conditional Statements
-
-\- ArrayList
-
-\- User Input Handling
-
-\- Switch Statements
-
-
-
-\## 👨‍💻 Author
-
-
-
-\*\*Abdul Hadi Ali\*\*
-
-
-
-BS Software Engineering Student
-
-
-
-COMSATS University Islamabad – Sahiwal Campus
-
-
-
-\---
-
-
-
-⭐ If you find this project useful, consider giving it a star!
-
-
-
-\*\*Thank you for visiting my project!\*\*
-
-
-
+- Add more AI platforms and categories.
+- Introduce featured and trending AI tools.
+- Add a favourites/bookmarks
