@@ -2220,3 +2220,80 @@ select:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =================================
+   AI UNIVERSE - RESPONSIVE NAV FIX
+================================= */
+
+@media (max-width: 900px) {
+
+    .topbar {
+        min-height: 70px;
+        padding: 12px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .topbar .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .topbar .nav-cta {
+        display: none;
+    }
+
+    .topbar .nav-links {
+        display: none;
+        width: 100%;
+        padding: 14px 0 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .topbar .nav-links.open {
+        display: flex;
+    }
+
+    .topbar .nav-links a {
+        padding: 12px 8px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+
+    .topbar {
+        padding: 12px 4%;
+    }
+
+    .topbar .logo {
+        font-size: 18px;
+    }
+
+    .tools-grid,
+    .explore-page-grid,
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container,
+    .directory-container,
+    .explore-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    button,
+    .btn {
+        max-width: 100%;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
