@@ -1,3 +1,4 @@
+
 // AI tools directory. Add more tools by adding objects to this list.
 const tools = [
     // Chatbots
@@ -8,6 +9,7 @@ const tools = [
     { name: "Perplexity", category: "chat", icon: "⌕", description: "AI-powered answers with web sources.", url: "https://www.perplexity.ai/" },
     { name: "Poe", category: "chat", icon: "☷", description: "Explore different AI bots in one place.", url: "https://poe.com/" },
     { name: "DeepSeek", category: "chat", icon: "◉", description: "Chat with DeepSeek AI models.", url: "https://chat.deepseek.com/" },
+    { name: "Kimi", category: "chat", icon: "🌙", description: "AI assistant for research, questions, and long documents.", url: "https://www.kimi.com/" },
     { name: "Mistral Le Chat", category: "chat", icon: "✺", description: "Chat with Mistral's AI assistant.", url: "https://chat.mistral.ai/" },
 
     // Image generation
@@ -71,6 +73,7 @@ function categoryName(category) {
         audio: "Audio",
         learning: "Learning"
     };
+
     return names[category] || category;
 }
 
@@ -101,14 +104,17 @@ function createToolCard(tool) {
     const link = document.createElement("a");
     link.className = "visit-link";
     link.href = tool.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+
+    // Links now open in the same tab.
     link.append(document.createTextNode("Visit website "));
+
     const arrow = document.createElement("span");
     arrow.textContent = "↗";
+
     link.append(arrow);
 
     card.append(top, title, description, link);
+
     return card;
 }
 
@@ -139,6 +145,7 @@ function renderTools() {
 // Handle category button clicks.
 filters.addEventListener("click", function (event) {
     const button = event.target.closest("button[data-category]");
+
     if (!button) return;
 
     selectedCategory = button.dataset.category;
