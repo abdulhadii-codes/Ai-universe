@@ -4,187 +4,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore AI tools by category — chat, image generation, video, coding, productivity, audio and learning.">
-  <meta name="theme-color" content="#080711">
-
-  <title>Explore AI | AI Universe</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>Explore AI — AI Universe</title>
+  <meta name="description" content="Explore AI categories including chat, image, video, coding, productivity, audio and learning.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
-
 <body>
-  <div class="site-shell">
+  <header class="site-header">
+    <a href="index.html" class="brand"><span class="brand-symbol">A</span><span>AI<span class="brand-accent">UNIVERSE</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a><a href="directory.html">Directory</a>
+      <a href="compare.html">Compare</a><a href="explore.html" class="active">Explore</a>
+      <a href="discover.html">Discover AI</a><a href="about.html">About</a>
+    </nav>
+    <a href="directory.html" class="header-cta">Browse tools <span>↗</span></a>
+  </header>
 
-    <header class="topbar">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">AI</span>
-        <span>AI <strong>UNIVERSE</strong></span>
+  <main class="inner-page">
+    <section class="page-intro">
+      <span class="eyebrow">A MAP OF THE AI LANDSCAPE / 003</span>
+      <h1>Explore what<br><span class="gradient-text">AI can do.</span></h1>
+      <p>From creative tools to intelligent research assistants, explore the different areas of artificial intelligence.</p>
+    </section>
+
+    <section class="explore-grid">
+      <a class="explore-card explore-card-featured" href="directory.html?category=chat">
+        <span class="explore-number">01 / THINK</span><span class="explore-symbol">◉</span>
+        <h2>Chat & Research</h2><p>Ask questions, explore ideas, summarize information and get help with everyday tasks.</p>
+        <span class="explore-examples">ChatGPT · Claude · Gemini · Perplexity</span><span class="explore-arrow">Explore category ↗</span>
       </a>
-
-      <button class="menu-toggle"
-              aria-label="Toggle navigation"
-              aria-expanded="false"
-              aria-controls="site-navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="nav-links" id="site-navigation">
-        <a href="index.html">Home</a>
-        <a href="directory.html">AI Directory</a>
-        <a href="compare.html">Compare AI</a>
-        <a href="explore.html" class="active">Explore</a>
-        <a href="discover.html">Discover AI</a>
-        <a href="about.html">About</a>
-      </nav>
-
-      <a href="directory.html" class="nav-cta">
-        Explore tools <span>↗</span>
+      <a class="explore-card" href="directory.html?category=image">
+        <span class="explore-number">02 / IMAGINE</span><span class="explore-symbol">✳</span>
+        <h2>Image Generation</h2><p>Turn written prompts into illustrations, concepts and visual designs.</p>
+        <span class="explore-examples">Midjourney · Ideogram · Firefly</span><span class="explore-arrow">Explore category ↗</span>
       </a>
-    </header>
-
-    <main>
-
-      <section class="page-hero explore-hero">
-        <span class="eyebrow">
-          <span class="status-dot"></span>
-          ENTER THE AI UNIVERSE
-        </span>
-
-        <h1>
-          Explore what's<br>
-          <span class="gradient-text">possible with AI.</span>
-        </h1>
-
-        <p>
-          From intelligent assistants to creative tools,
-          discover the technologies changing how we work,
-          create, learn and build.
-        </p>
-
-        <div class="hero-actions">
-          <a href="directory.html" class="btn btn-primary">
-            Browse all AI tools ↗
-          </a>
-          <a href="compare.html" class="btn btn-secondary">
-            Compare assistants
-          </a>
-        </div>
-      </section>
-
-      <section class="section-block explore-section">
-
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">CHOOSE YOUR DESTINATION</span>
-            <h2>Seven worlds. <span class="gradient-text">Endless possibilities.</span></h2>
-          </div>
-          <p>Choose a category to explore its tools.</p>
-        </div>
-
-        <div class="explore-page-grid">
-
-          <a href="directory.html?category=chat" class="explore-tile tile-chat">
-            <div class="tile-top">
-              <span class="tile-icon">✧</span>
-              <span class="tile-index">01 / CHAT</span>
-            </div>
-            <h2>AI Chatbots</h2>
-            <p>Talk, research, brainstorm and solve problems with intelligent assistants.</p>
-            <span class="tile-link">Explore chat AI <span>↗</span></span>
-          </a>
-
-          <a href="directory.html?category=image" class="explore-tile tile-image">
-            <div class="tile-top">
-              <span class="tile-icon">◉</span>
-              <span class="tile-index">02 / VISUALS</span>
-            </div>
-            <h2>Image Generation</h2>
-            <p>Transform written ideas into artwork, illustrations and visual concepts.</p>
-            <span class="tile-link">Explore image AI <span>↗</span></span>
-          </a>
-
-          <a href="directory.html?category=video" class="explore-tile tile-video">
-            <div class="tile-top">
-              <span class="tile-icon">▶</span>
-              <span class="tile-index">03 / MOTION</span>
-            </div>
-            <h2>AI Video</h2>
-            <p>Create videos, animate ideas and explore AI-powered video production.</p>
-            <span class="tile-link">Explore video AI <span>↗</span></span>
-          </a>
-
-          <a href="directory.html?category=coding" class="explore-tile tile-code">
-            <div class="tile-top">
-              <span class="tile-icon">⌘</span>
-              <span class="tile-index">04 / DEVELOPMENT</span>
-            </div>
-            <h2>Coding & Development</h2>
-            <p>Build applications, generate code and improve your development workflow.</p>
-            <span class="tile-link">Explore coding AI <span>↗</span></span>
-          </a>
-
-          <a href="directory.html?category=productivity" class="explore-tile tile-work">
-            <div class="tile-top">
-              <span class="tile-icon">▦</span>
-              <span class="tile-index">05 / WORKFLOW</span>
-            </div>
-            <h2>Productivity</h2>
-            <p>Organize projects, create presentations and automate everyday tasks.</p>
-            <span class="tile-link">Explore productivity AI <span>↗</span></span>
-          </a>
-
-          <a href="directory.html?category=audio" class="explore-tile tile-audio">
-            <div class="tile-top">
-              <span class="tile-icon">♫</span>
-              <span class="tile-index">06 / SOUND</span>
-            </div>
-            <h2>Audio & Music</h2>
-            <p>Experiment with generated music, voices, sound and audio editing.</p>
-            <span class="tile-link">Explore audio AI <span>↗</span></span>
-          </a>
-
-          <a href="directory.html?category=learning" class="explore-tile tile-learn">
-            <div class="tile-top">
-              <span class="tile-icon">⌁</span>
-              <span class="tile-index">07 / KNOWLEDGE</span>
-            </div>
-            <h2>Learning & Education</h2>
-            <p>Understand difficult subjects, discover new skills and learn more effectively.</p>
-            <span class="tile-link">Explore learning AI <span>↗</span></span>
-          </a>
-
-        </div>
-      </section>
-
-      <section class="bottom-cta">
-        <span class="eyebrow">YOUR NEXT DISCOVERY STARTS HERE</span>
-        <h2>There's more to AI<br><span class="gradient-text">than you think.</span></h2>
-        <p>Explore the complete directory and find the right tools for your ideas.</p>
-
-        <a href="directory.html" class="btn btn-primary">
-          Open AI Directory ↗
-        </a>
-      </section>
-
-    </main>
-
-    <footer class="footer">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">AI</span>
-        <span>AI <strong>UNIVERSE</strong></span>
+      <a class="explore-card" href="directory.html?category=video">
+        <span class="explore-number">03 / CREATE</span><span class="explore-symbol">▷</span>
+        <h2>AI Video</h2><p>Experiment with video generation, editing and AI-powered presenters.</p>
+        <span class="explore-examples">Runway · Kling · Pika · Luma</span><span class="explore-arrow">Explore category ↗</span>
       </a>
+      <a class="explore-card" href="directory.html?category=coding">
+        <span class="explore-number">04 / BUILD</span><span class="explore-symbol">&lt;/&gt;</span>
+        <h2>Coding & Development</h2><p>Get coding assistance, prototype applications and explore development workflows.</p>
+        <span class="explore-examples">GitHub · Cursor · Replit · v0</span><span class="explore-arrow">Explore category ↗</span>
+      </a>
+      <a class="explore-card" href="directory.html?category=productivity">
+        <span class="explore-number">05 / ORGANIZE</span><span class="explore-symbol">▤</span>
+        <h2>Productivity</h2><p>Organize projects, create presentations and automate everyday workflows.</p>
+        <span class="explore-examples">Notion AI · Gamma · Canva · Zapier</span><span class="explore-arrow">Explore category ↗</span>
+      </a>
+      <a class="explore-card" href="directory.html?category=audio">
+        <span class="explore-number">06 / LISTEN</span><span class="explore-symbol">♫</span>
+        <h2>Audio & Music</h2><p>Explore speech synthesis, music creation and audio enhancement.</p>
+        <span class="explore-examples">ElevenLabs · Suno · Udio</span><span class="explore-arrow">Explore category ↗</span>
+      </a>
+      <a class="explore-card" href="directory.html?category=learning">
+        <span class="explore-number">07 / LEARN</span><span class="explore-symbol">⌘</span>
+        <h2>Learning & Education</h2><p>Understand complex topics, explore study resources and build new skills.</p>
+        <span class="explore-examples">NotebookLM · Khan Academy · Hugging Face</span><span class="explore-arrow">Explore category ↗</span>
+      </a>
+    </section>
 
-      <p>Explore intelligence. Discover possibilities.</p>
-      <span>© <span id="year"></span> AI Universe</span>
-    </footer>
+    <section class="explore-callout">
+      <span class="eyebrow">READY TO FIND A TOOL?</span>
+      <h2>Your next useful tool<br>might be one search away.</h2>
+      <a href="directory.html" class="button button-primary">Open AI Directory ↗</a>
+    </section>
+  </main>
 
-  </div>
+  <footer class="site-footer">
+    <a href="index.html" class="brand"><span class="brand-symbol">A</span><span>AI<span class="brand-accent">UNIVERSE</span></span></a>
+    <p>Explore intelligence. Discover possibilities.</p><span>© <span id="year"></span> AI Universe</span>
+  </footer>
 </body>
 </html>
