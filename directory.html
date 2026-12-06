@@ -1,27 +1,194 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browse the AI Universe directory of AI platforms.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore 38 AI platforms across chatbots, image generation, video, coding, productivity, audio and learning.">
+  <meta property="og:title" content="AI Directory — AI Universe">
+  <meta property="og:description" content="Search and explore useful AI platforms in one organised directory.">
+  <meta property="og:type" content="website">
+
   <title>AI Directory — AI Universe</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body><div class="site-shell">
-<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="index.html">Home</a><a href="discover.html">Discover AI</a><a class="active" href="directory.html">AI Directory</a><a href="compare.html">Compare AI</a><a href="explore.html">Explore</a><a href="about.html">About Me</a></nav><a class="nav-cta" href="compare.html">Compare tools ↗</a></header>
-<main>
-  <section class="page-hero"><div class="eyebrow">THE DIRECTORY</div><h1>Find the right tool<br><span class="gradient-text">for your next idea.</span></h1><p>Browse the growing collection of AI platforms. Search by name, purpose or category.</p><div class="directory-summary"><span><b id="toolCount">38</b> tools listed</span><span>7 categories</span><span>External platforms</span></div></section>
-  <section class="directory-section">
-    <div class="directory-controls"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search AI tools..." autocomplete="off"><kbd>/</kbd></label>
-      <div class="filter-row" id="filters">
-        <button class="filter active" data-category="all">All tools</button><button class="filter" data-category="chat">Chatbots</button><button class="filter" data-category="image">Images</button><button class="filter" data-category="video">Video</button><button class="filter" data-category="coding">Coding</button><button class="filter" data-category="productivity">Productivity</button><button class="filter" data-category="audio">Audio</button><button class="filter" data-category="learning">Learning</button>
+
+<body>
+<div class="site-shell">
+
+  <header class="topbar">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✳</span>
+      <span>AI <b>UNIVERSE</b></span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="site-navigation"
+    >☰</button>
+
+    <nav class="nav-links" id="site-navigation">
+      <a href="index.html">Home</a>
+      <a href="discover.html">Discover AI</a>
+      <a class="active" href="directory.html">AI Directory</a>
+      <a href="compare.html">Compare AI</a>
+      <a href="explore.html">Explore</a>
+      <a href="about.html">About Me</a>
+    </nav>
+
+    <a class="nav-cta" href="compare.html">
+      Compare tools ↗
+    </a>
+
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+
+      <div class="eyebrow">THE DIRECTORY</div>
+
+      <h1>
+        Find the right tool<br>
+        <span class="gradient-text">for your next idea.</span>
+      </h1>
+
+      <p>
+        Browse the growing collection of AI platforms. Search by name, purpose or category.
+      </p>
+
+      <div class="directory-summary">
+
+        <span>
+          <b id="toolCount">38</b> tools listed
+        </span>
+
+        <span>
+          <b id="categoryCount">7</b> categories
+        </span>
+
+        <span>
+          External platforms
+        </span>
+
       </div>
-    </div>
-    <div class="directory-heading"><h2>Explore the collection</h2><span><b id="resultCount">40</b> results</span></div>
-    <div class="tools-grid" id="toolsGrid"></div>
-    <div class="empty-state" id="emptyMessage" hidden><span>⌕</span><h3>No tools found</h3><p>Try another search or select a different category.</p><button class="btn btn-secondary" id="resetFilters">Clear filters</button></div>
-  </section>
-</main>
-<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><p>Explore smarter. Create more. Keep learning.</p><span>© <span class="current-year"></span> AI Universe</span></footer>
-</div></body></html>
+
+    </section>
+
+    <section class="directory-section">
+
+      <div class="directory-controls">
+
+        <label class="search-box" for="searchInput">
+
+          <span aria-hidden="true">⌕</span>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search AI tools..."
+            autocomplete="off"
+            aria-label="Search AI tools"
+          >
+
+          <kbd title="Press slash to focus search">/</kbd>
+
+        </label>
+
+        <button
+          type="button"
+          class="clear-search"
+          id="clearSearch"
+          aria-label="Clear search"
+        >
+          Clear search
+        </button>
+
+        <div class="filter-row" id="filters" aria-label="Filter tools by category">
+
+          <button class="filter active" data-category="all" aria-pressed="true">All tools</button>
+
+          <button class="filter" data-category="chat" aria-pressed="false">Chatbots</button>
+
+          <button class="filter" data-category="image" aria-pressed="false">Images</button>
+
+          <button class="filter" data-category="video" aria-pressed="false">Video</button>
+
+          <button class="filter" data-category="coding" aria-pressed="false">Coding</button>
+
+          <button class="filter" data-category="productivity" aria-pressed="false">Productivity</button>
+
+          <button class="filter" data-category="audio" aria-pressed="false">Audio</button>
+
+          <button class="filter" data-category="learning" aria-pressed="false">Learning</button>
+
+        </div>
+
+      </div>
+
+      <div class="directory-heading">
+
+        <h2>Explore the collection</h2>
+
+        <span>
+          <b id="resultCount" aria-live="polite">38</b> results
+        </span>
+
+      </div>
+
+      <div class="tools-grid" id="toolsGrid"></div>
+
+      <div
+        class="empty-state"
+        id="emptyMessage"
+        hidden
+        aria-live="polite"
+      >
+
+        <span>⌕</span>
+
+        <h3>No tools found</h3>
+
+        <p>
+          Try another search or select a different category.
+        </p>
+
+        <button class="btn btn-secondary" id="resetFilters" type="button">
+          Clear filters
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✳</span>
+      <span>AI <b>UNIVERSE</b></span>
+    </a>
+
+    <p>Explore smarter. Create more. Keep learning.</p>
+
+    <span>
+      © <span class="current-year"></span> AI Universe
+    </span>
+
+  </footer>
+
+</div>
+</body>
+</html>
