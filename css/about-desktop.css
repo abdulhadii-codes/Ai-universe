@@ -1,0 +1,49 @@
+
+@media (min-width: 1051px) {
+  .about-hero {
+    min-height: 650px;
+    grid-template-columns: minmax(300px, .85fr) minmax(0, 1.4fr);
+    gap: clamp(65px, 9vw, 145px);
+    padding: 110px max(10%, calc((100% - 1250px) / 2));
+  }
+
+  .about-identity {
+    align-items: center;
+  }
+
+  .about-monogram {
+    width: min(100%, 370px);
+    box-shadow: 0 30px 100px rgba(0,0,0,.25);
+  }
+
+  .about-intro {
+    max-width: 720px;
+  }
+
+  .about-intro h1 {
+    font-size: clamp(68px, 6vw, 92px);
+  }
+
+  .about-intro p {
+    max-width: 620px;
+    font-size: 14px;
+  }
+
+  .about-details {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .about-detail {
+    min-height: 240px;
+    padding: 32px;
+  }
+
+  .about-bottom {
+    max-width: 1250px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
