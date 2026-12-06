@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><script>try{var t=localStorage.getItem("aiu-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080910">
+<meta name="description" content="Match AI tools to your needs, budget and limits."><title>AI Finder | AI Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="discover.css"><link rel="stylesheet" href="fx.css"><script src="discover.js" defer></script><script src="fx.js" defer></script></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="directory.html">AI Directory</a><a href="compare.html">Compare AI</a><a href="explore.html">Explore</a><a class="active" href="discover.html">Discover AI</a><a href="about.html">About Me</a></nav>
+<a class="nav-cta" href="discover-finder.html">Find my AI <span>↗</span></a></header>
+<div class="subnav-wrap"><nav class="subnav" aria-label="Discover sections"><a href="discover.html">⌂ Overview</a><a href="discover-finder.html" class="on">◎ AI Finder</a><a href="discover-search.html">⌕ Web Search</a><a href="discover-prompt.html">✦ Prompt Lab</a></nav></div>
+<main class="sub-main">
+<section class="section finder-section" id="finder">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / PERSONAL AI FINDER</div><h2>What are you looking for?</h2><p>Choose your requirements. You can leave anything as “No preference”.</p></div>
+        <div class="step-chip">SMART FILTERS <span>●</span></div>
+      </div>
+      <div class="finder-layout">
+        <form class="filter-panel" id="finder-form">
+          <div class="col-head"><span>STEP 1</span><b>Your needs</b></div>
+          <div class="field">
+            <label for="purpose">What do you want AI to help with?</label>
+            <select id="purpose">
+              <option value="all">Anything / General assistant</option>
+              <option value="chat">Chat and general questions</option>
+              <option value="research">Research and web search</option>
+              <option value="coding">Coding and debugging</option>
+              <option value="writing">Writing and studying</option>
+              <option value="image">Image generation and design</option>
+              <option value="video">Video and audio</option>
+              <option value="documents">PDFs and documents</option>
+              <option value="productivity">Productivity and presentations</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Your budget</label>
+            <select id="budget">
+              <option value="free">Completely free options only</option>
+              <option value="freemium">Free plan is okay; paid upgrade can exist</option>
+              <option value="any">Any budget / no preference</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="limits">How important are usage limits?</label>
+            <select id="limits">
+              <option value="generous">Prefer the most generous (fully free) tools</option>
+              <option value="some">Some daily limits are okay</option>
+              <option value="any">No preference</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="account">Account requirement</label>
+            <select id="account">
+              <option value="any">No preference</option>
+              <option value="noaccount">Prefer tools usable without an account</option>
+              <option value="account">Creating a free account is fine</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="platform">Where will you use it?</label>
+            <select id="platform">
+              <option value="any">Any platform</option>
+              <option value="web">Website / browser</option>
+              <option value="mobile">Mobile app</option>
+              <option value="desktop">Desktop app</option>
+            </select>
+          </div>
+          <button class="primary-btn full-btn" type="submit">Show matching tools <span>→</span></button>
+          <button class="reset-btn" type="reset" id="reset-filters">Reset filters</button>
+        </form>
+        <div class="results-panel">
+          <div class="col-head"><span>STEP 2</span><b>Your matches</b></div>
+          <div class="results-top"><div><span class="eyebrow">MATCHING TOOLS</span><h3 id="results-title">Explore AI options</h3></div><span class="result-count" id="result-count">All tools</span></div>
+          <div class="results-list" id="results-list" aria-live="polite"></div>
+          <p class="disclaimer">Free plans and limits can change by region and over time. Always check the provider's official page before relying on a specific allowance. This finder is a guide, not a live verification of account limits.</p>
+        </div>
+      </div>
+    </section>
+<div class="next-wrap"><a class="next-step hub-card" href="discover-search.html"><span class="hub-num">NEXT UP</span><b>Search the web for newer tools ↗</b><small>Find tools that are not in our directory yet.</small></a></div>
+</main>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><p>Independent AI discovery. Check official provider pages for current terms and limits.</p><span>© <span class="current-year">2026</span> AI Universe</span></footer>
+</body></html>

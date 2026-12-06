@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><script>try{var t=localStorage.getItem("aiu-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080910">
+<meta name="description" content="Search the web for newer AI tools."><title>Web Search | AI Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="discover.css"><link rel="stylesheet" href="fx.css"><script src="aiu-data.js" defer></script><script src="discover.js" defer></script><script src="fx.js" defer></script></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="directory.html">AI Directory</a><a href="compare.html">Compare AI</a><a href="explore.html">Explore</a><a class="active" href="discover.html">Discover AI</a><a href="about.html">About Me</a></nav>
+<a class="nav-cta" href="discover-finder.html">Find my AI <span>↗</span></a></header>
+<div class="subnav-wrap"><nav class="subnav" aria-label="Discover sections"><a href="discover.html">⌂ Overview</a><a href="discover-finder.html">◎ AI Finder</a><a href="discover-search.html" class="on">⌕ Web Search</a><a href="discover-prompt.html">✦ Prompt Lab</a></nav></div>
+<main class="sub-main">
+<section class="section web-search-section" id="web-search">
+      <div class="section-heading">
+        <div><div class="eyebrow">02 / EXPLORE THE WEB</div><h2>Search for newer AI tools.</h2><p>Search the web for tools that may not be in our directory yet.</p></div>
+        <span class="section-icon">⌕</span>
+      </div>
+      <form class="web-search-box" id="web-search-form">
+        <span class="search-icon">⌕</span><input id="web-query" type="search" placeholder="e.g. free AI PDF summarizer with generous limits" required>
+        <button class="primary-btn" type="submit">Search <span>→</span></button>
+      </form>
+      <div class="quick-searches">
+        <button type="button" data-query="best free AI tools with generous daily limits">Free AI tools</button>
+        <button type="button" data-query="free AI tools for PDF analysis no subscription">PDF analysis</button>
+        <button type="button" data-query="free AI image generators free credits limits">Image generators</button>
+        <button type="button" data-query="free AI coding assistants">Coding assistants</button>
+      </div>
+      <div id="web-results" class="web-results" aria-live="polite"></div>
+      <p class="search-note">Results appear right here, and nothing opens in a new tab. Sources: our directory, GitHub, Hacker News and Wikipedia. Full Google-style results need a paid search API, so they are not included. Always check a tool's official site before relying on it.</p>
+    </section>
+<div class="next-wrap"><a class="next-step hub-card" href="discover-prompt.html"><span class="hub-num">NEXT UP</span><b>Build a better prompt ↗</b><small>Turn a rough idea into a detailed prompt.</small></a></div>
+</main>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><p>Independent AI discovery. Check official provider pages for current terms and limits.</p><span>© <span class="current-year">2026</span> AI Universe</span></footer>
+</body></html>

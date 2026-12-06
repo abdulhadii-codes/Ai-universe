@@ -1,0 +1,55 @@
+/* AI UNIVERSE — futuristic layer (shared) */
+@view-transition{navigation:auto}
+html{scrollbar-width:thin;scrollbar-color:#3a3566 #080910}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(155,123,255,.05) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(155,123,255,.05) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 5%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 25%,#000 5%,transparent 72%)}
+#fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.fx-progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#9b7bff,#64d8e8,#e78bdb);z-index:99;box-shadow:0 0 12px #64d8e8}
+.gradient-text,.hero h1 span,.bottom-callout h2 span{background-size:240% auto;animation:fxShift 6s ease-in-out infinite alternate}
+@keyframes fxShift{to{background-position:100% 50%}}
+.fx-card{position:relative}
+.fx-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(130,150,255,.17),transparent 45%)}
+.fx-card:hover>.fx-spot{opacity:1}
+.tool-card,.category-card,.explore-tile,.comparison-card{background-color:var(--card);transition:transform .3s,border-color .3s,box-shadow .3s}
+.filter-panel,.results-panel,.prompt-form,.prompt-output,.feature-band,.stats-strip,.bottom-callout{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn-primary,.primary-btn{position:relative;overflow:hidden;box-shadow:0 10px 34px -10px rgba(125,105,255,.7)}
+.btn-primary:after,.primary-btn:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn-primary:hover:after,.primary-btn:hover:after{left:140%}
+.fx-r{opacity:0}.fx-in{animation:fxUp .75s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fxUp{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+.section-block,.feature-band,.bottom-callout,.footer{content-visibility:auto;contain-intrinsic-size:auto 480px}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}.fx-r{opacity:1}}
+
+/* ===== Themes (default = Nebula) ===== */
+:root{--g1:#8d6bff;--g2:#54dce4;--fx1:155,123,255;--fx2:100,216,232;--card:rgba(16,18,30,.62);--glass:rgba(8,9,16,.86)}
+:root[data-theme=neon]{--bg:#04060b;--panel:#0b1018;--panel2:#0e1520;--surface:#0b121b;--line:rgba(57,255,156,.18);--purple:#ff3ec9;--cyan:#39ff9c;--pink:#ffd23e;--g1:#ff3ec9;--g2:#39ff9c;--fx1:255,62,201;--fx2:57,255,156;--card:rgba(10,16,24,.66);--glass:rgba(4,6,11,.86)}
+:root[data-theme=ember]{--bg:#0d0806;--panel:#1a110d;--panel2:#20150f;--surface:#1b120d;--line:rgba(255,170,110,.18);--purple:#ff7a45;--cyan:#ffc66b;--pink:#ff5d8f;--g1:#ff7a45;--g2:#ffc66b;--fx1:255,122,69;--fx2:255,198,107;--card:rgba(26,17,13,.66);--glass:rgba(13,8,6,.86)}
+:root[data-theme=daylight]{color-scheme:light;--bg:#f3f4fb;--panel:#fff;--panel2:#eef0fa;--surface:#fff;--line:rgba(70,70,140,.17);--text:#14152b;--muted:#585b76;--purple:#6c47e8;--cyan:#0a8aa0;--pink:#b23fb5;--g1:#7c5cf0;--g2:#17b0c4;--fx1:108,71,232;--fx2:10,138,160;--card:rgba(255,255,255,.8);--glass:rgba(243,244,251,.9)}
+.topbar,.subnav-wrap{background:var(--glass)}
+.btn-primary,.primary-btn,.subnav a.on{background:linear-gradient(110deg,var(--g1),var(--g2));color:#0a0a16}
+.gradient-text,.hero h1 span,.bottom-callout h2 span{background-image:linear-gradient(95deg,var(--purple),var(--cyan) 60%,var(--pink))}
+@media(max-width:760px){.nav-links{background:var(--bg)}}
+:root[data-theme] .tool-card,:root[data-theme] .category-card,:root[data-theme] .explore-tile,:root[data-theme] .comparison-card,:root[data-theme] .feature-band,:root[data-theme] .panel,:root[data-theme] .compare-aside,:root[data-theme] .directory-controls,:root[data-theme] .about-main-card,:root[data-theme] .about-facts-card,:root[data-theme] .skill-card,:root[data-theme] .bottom-cta,:root[data-theme] .about-ending,:root[data-theme] .project-highlight,:root[data-theme] .stats-strip,:root[data-theme] .hub-card,:root[data-theme] .filter-panel,:root[data-theme] .results-panel,:root[data-theme] .prompt-form,:root[data-theme] .prompt-output,:root[data-theme] .web-search-box,:root[data-theme] .bottom-callout,:root[data-theme] .floating-chip,:root[data-theme] .planet-small{background:var(--surface)}
+:root[data-theme=daylight] .tool-card,:root[data-theme=daylight] .category-card,:root[data-theme=daylight] .explore-tile,:root[data-theme=daylight] .comparison-card,:root[data-theme=daylight] .feature-band,:root[data-theme=daylight] .panel,:root[data-theme=daylight] .compare-aside,:root[data-theme=daylight] .directory-controls,:root[data-theme=daylight] .about-main-card,:root[data-theme=daylight] .about-facts-card,:root[data-theme=daylight] .skill-card,:root[data-theme=daylight] .bottom-cta,:root[data-theme=daylight] .about-ending,:root[data-theme=daylight] .project-highlight,:root[data-theme=daylight] .stats-strip,:root[data-theme=daylight] .hub-card,:root[data-theme=daylight] .filter-panel,:root[data-theme=daylight] .results-panel,:root[data-theme=daylight] .prompt-form,:root[data-theme=daylight] .prompt-output,:root[data-theme=daylight] .web-search-box,:root[data-theme=daylight] .bottom-callout,:root[data-theme=daylight] .floating-chip,:root[data-theme=daylight] .planet-small{box-shadow:0 14px 40px -18px rgba(40,40,110,.25)}
+:root[data-theme=daylight] .btn-primary,:root[data-theme=daylight] .primary-btn,:root[data-theme=daylight] .subnav a.on{color:#fff}
+:root[data-theme=daylight] .nav-links a:hover,:root[data-theme=daylight] .nav-links a.active,:root[data-theme=daylight] .subnav a:hover,:root[data-theme=daylight] .empty-state h3,:root[data-theme=daylight] .directory-summary b,:root[data-theme=daylight] .results-placeholder h3,:root[data-theme=daylight] .footer .brand,:root[data-theme=daylight] .stats-strip strong,:root[data-theme=daylight] .search-box input,:root[data-theme=daylight] .menu-toggle,:root[data-theme=daylight] .about-hero h2,:root[data-theme=daylight] .field label,:root[data-theme=daylight] .floating-chip,:root[data-theme=daylight] .hero-lead,:root[data-theme=daylight] .btn-secondary{color:var(--text)}
+:root[data-theme=daylight] .nav-cta,:root[data-theme=daylight] .text-link,:root[data-theme=daylight] .step-label,:root[data-theme=daylight] .category-icon,:root[data-theme=daylight] .filter.active,:root[data-theme=daylight] .filter:hover,:root[data-theme=daylight] .visit-link,:root[data-theme=daylight] .brand-mark,:root[data-theme=daylight] .eyebrow{color:var(--purple)}
+:root[data-theme=daylight] .search-box,:root[data-theme=daylight] .task-select,:root[data-theme=daylight] .field select,:root[data-theme=daylight] .field textarea,:root[data-theme=daylight] .web-search-box input,:root[data-theme=daylight] .prompt-output textarea{background:#fff;color:var(--text)}
+:root[data-theme=daylight] .field select option{background:#fff;color:#14152b}
+:root[data-theme=daylight] .tool-meta,:root[data-theme=daylight] .hub-tags span,:root[data-theme=daylight] .disclaimer,:root[data-theme=daylight] .search-note,:root[data-theme=daylight] .output-tip{color:var(--muted)}
+:root[data-theme=daylight] .btn-secondary{background:rgba(0,0,0,.03)}
+:root[data-theme=daylight] .fx-spot{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(108,71,232,.1),transparent 45%)}
+
+/* ===== Theme picker ===== */
+.fx-theme{position:relative;margin-left:10px;flex:none}
+.fx-theme>button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.fx-theme>button:hover{border-color:var(--cyan);box-shadow:0 0 20px -4px var(--cyan)}
+.fx-pop{position:absolute;right:0;top:calc(100% + 12px);width:220px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;z-index:120}
+.fx-pop.open{display:block;animation:fxUp .25s both}
+.fx-pop h6{margin:4px 8px 8px;font:700 10px "Space Grotesk",system-ui,sans-serif;letter-spacing:.16em;color:var(--muted)}
+.fx-pop button{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:1px solid transparent;border-radius:10px;background:none;color:var(--text);font:600 13px "DM Sans",system-ui,sans-serif;cursor:pointer;text-align:left}
+.fx-pop button:hover{background:var(--panel2)}.fx-pop button[aria-checked=true]{border-color:var(--cyan)}
+.fx-sw{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(128,128,160,.4)}
+.site-shell .topbar{background:transparent;isolation:isolate}
+.site-shell .topbar:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--glass);z-index:-1;pointer-events:none}
+.fx-theme>button{font-size:20px;line-height:1}
+.fx-ico{display:block;width:18px;height:18px;border-radius:50%;border:2px solid var(--text);background:linear-gradient(90deg,var(--text) 50%,transparent 50%)}

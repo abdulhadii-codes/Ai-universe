@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><script>try{var t=localStorage.getItem("aiu-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse the AI Universe directory of AI platforms.">
+  <title>AI Directory — AI Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="fx.css"><script src="script.js" defer></script><script src="fx.js" defer></script>
+</head>
+<body><div class="site-shell">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="index.html">Home</a><a class="active" href="directory.html">AI Directory</a><a href="compare.html">Compare AI</a><a href="explore.html">Explore</a><a href="discover.html">Discover AI</a><a href="about.html">About Me</a></nav><a class="nav-cta" href="compare.html">Compare tools ↗</a></header>
+<main>
+  <section class="page-hero"><div class="eyebrow">THE DIRECTORY</div><h1>Find the right tool<br><span class="gradient-text">for your next idea.</span></h1><p>Browse the growing collection of AI platforms. Search by name, purpose or category.</p><div class="directory-summary"><span><b id="toolCount">38</b> tools listed</span><span>7 categories</span><span>External platforms</span></div></section>
+  <section class="directory-section">
+    <div class="directory-controls"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search AI tools..." autocomplete="off"><kbd>/</kbd></label>
+      <div class="filter-row" id="filters">
+        <button class="filter active" data-category="all">All tools</button><button class="filter" data-category="chat">Chatbots</button><button class="filter" data-category="image">Images</button><button class="filter" data-category="video">Video</button><button class="filter" data-category="coding">Coding</button><button class="filter" data-category="productivity">Productivity</button><button class="filter" data-category="audio">Audio</button><button class="filter" data-category="learning">Learning</button>
+      </div>
+    </div>
+    <div class="directory-heading"><h2>Explore the collection</h2><span><b id="resultCount">40</b> results</span></div>
+    <div class="tools-grid" id="toolsGrid"></div>
+    <div class="empty-state" id="emptyMessage" hidden><span>⌕</span><h3>No tools found</h3><p>Try another search or select a different category.</p><button class="btn btn-secondary" id="resetFilters">Clear filters</button></div>
+  </section>
+</main>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><p>Explore smarter. Create more. Keep learning.</p><span>© <span class="current-year"></span> AI Universe</span></footer>
+</div></body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><script>try{var t=localStorage.getItem("aiu-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080910">
+<meta name="description" content="Turn your idea into a better AI prompt, in your browser."><title>Prompt Lab | AI Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="discover.css"><link rel="stylesheet" href="fx.css"><script src="discover.js" defer></script><script src="fx.js" defer></script></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="directory.html">AI Directory</a><a href="compare.html">Compare AI</a><a href="explore.html">Explore</a><a class="active" href="discover.html">Discover AI</a><a href="about.html">About Me</a></nav>
+<a class="nav-cta" href="discover-finder.html">Find my AI <span>↗</span></a></header>
+<div class="subnav-wrap"><nav class="subnav" aria-label="Discover sections"><a href="discover.html">⌂ Overview</a><a href="discover-finder.html">◎ AI Finder</a><a href="discover-search.html">⌕ Web Search</a><a href="discover-prompt.html" class="on">✦ Prompt Lab</a></nav></div>
+<main class="sub-main">
+<section class="section prompt-section" id="prompt-lab">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 / PROMPT LAB</div><h2>Turn your idea into a better prompt.</h2><p>Answer a few questions and get a detailed prompt you can copy into any AI assistant.</p></div>
+        <div class="prompt-badge">100% IN-BROWSER</div>
+      </div>
+      <div class="prompt-layout">
+        <form class="prompt-form" id="prompt-form">
+          <div class="col-head"><span>INPUT</span><b>Your idea</b></div>
+          <div class="field"><label for="prompt-goal">What do you want the AI to do?</label><textarea id="prompt-goal" rows="3" placeholder="Example: Explain Java inheritance to me with simple examples..." required></textarea></div>
+          <div class="field"><label for="prompt-role">What role should the AI take?</label><select id="prompt-role"><option value="helpful expert and clear teacher">Helpful expert and clear teacher</option><option value="patient beginner-friendly tutor">Patient beginner-friendly tutor</option><option value="careful researcher">Careful researcher</option><option value="experienced software developer">Experienced software developer</option><option value="creative brainstorming partner">Creative brainstorming partner</option><option value="professional editor">Professional editor</option></select></div>
+          <div class="field"><label for="prompt-level">Your experience level</label><select id="prompt-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+          <div class="field"><label for="prompt-style">How should the answer feel?</label><select id="prompt-style"><option value="simple, clear, and step by step">Simple and step by step</option><option value="concise and direct">Short and direct</option><option value="detailed, with examples">Detailed with examples</option><option value="formal and professional">Formal and professional</option><option value="creative and engaging">Creative and engaging</option></select></div>
+          <div class="field"><label for="prompt-constraints">Any limits or extra requirements? <span class="optional">Optional</span></label><textarea id="prompt-constraints" rows="2" placeholder="Example: Use free tools only, avoid advanced terms, include sources..."></textarea></div>
+          <button class="primary-btn full-btn" type="submit">Generate my prompt <span>✦</span></button>
+        </form>
+        <div class="prompt-output">
+          <div class="col-head"><span>OUTPUT</span><b>Your prompt</b></div>
+          <div class="output-head"><div><span class="eyebrow">YOUR GENERATED PROMPT</span><h3>Ready to use</h3></div><span class="output-status" id="prompt-status">Waiting for your idea</span></div>
+          <textarea id="generated-prompt" readonly placeholder="Your personalised prompt will appear here..."></textarea>
+          <div class="output-actions"><button class="primary-btn" id="copy-prompt" type="button" disabled>Copy prompt <span>▣</span></button><button class="secondary-btn" id="clear-prompt" type="button">Clear</button></div>
+          <p class="output-tip">Tip: Paste this into ChatGPT, Claude, Gemini, DeepSeek, or another assistant. You can edit it before using it.</p>
+        </div>
+      </div>
+    </section>
+<div class="next-wrap"><a class="next-step hub-card" href="discover-finder.html"><span class="hub-num">NEXT UP</span><b>Find the right AI ↗</b><small>Pick the best tool for your prompt.</small></a></div>
+</main>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><p>Independent AI discovery. Check official provider pages for current terms and limits.</p><span>© <span class="current-year">2026</span> AI Universe</span></footer>
+</body></html>
