@@ -1,50 +1,204 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A directory of useful AI websites and tools.">
+    <meta name="description" content="Discover, explore and compare useful AI tools in one place.">
     <title>AI Universe — Discover AI Tools</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+    <!-- HEADER -->
     <header class="topbar">
-        <a class="brand" href="#"><span class="brand-icon">✦</span> AI Universe</a>
+        <a class="brand" href="#">
+            <span class="brand-icon">✦</span> AI Universe
+        </a>
+
         <nav>
-            <a href="#tools">Explore</a>
-            <a href="#about">About</a>
+            <a href="#tools">All Tools</a>
+            <a href="#explore">Explore</a>
+            <a href="#compare">Compare AI</a>
+            <a href="#about-me">About Me</a>
         </nav>
+
         <a class="submit-link" href="#tools">Explore tools ↗</a>
     </header>
 
     <main>
+
+        <!-- HERO -->
         <section class="hero">
-            <div class="hero-badge"><span class="live-dot"></span> YOUR AI TOOL DIRECTORY</div>
+            <div class="hero-badge">
+                <span class="live-dot"></span> YOUR AI TOOL DIRECTORY
+            </div>
+
             <h1>One universe.<br><span>Endless possibilities.</span></h1>
-            <p class="hero-copy">Discover useful AI websites for chatting, creating, coding, learning, and getting things done.</p>
-            <a class="hero-button" href="#tools">Explore AI tools <span>↓</span></a>
+
+            <p class="hero-copy">
+                Discover useful AI websites for chatting, creating, coding,
+                learning, and getting things done.
+            </p>
+
+            <a class="hero-button" href="#explore">
+                Explore AI tools <span>↓</span>
+            </a>
+
             <div class="hero-orbit orbit-one"></div>
             <div class="hero-orbit orbit-two"></div>
             <div class="hero-star star-one">✦</div>
             <div class="hero-star star-two">✧</div>
         </section>
 
+
+        <!-- EXPLORE SECTION -->
+        <section class="extra-section" id="explore">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DISCOVER</p>
+                    <h2>Explore AI Universe</h2>
+                </div>
+
+                <p>Explore different areas of artificial intelligence.</p>
+            </div>
+
+            <div class="explore-grid">
+
+                <button class="explore-card" data-explore="chat">
+                    <span>💬</span>
+                    <h3>AI Chatbots</h3>
+                    <p>Chat, ask questions and research.</p>
+                </button>
+
+                <button class="explore-card" data-explore="image">
+                    <span>🎨</span>
+                    <h3>Image Generation</h3>
+                    <p>Turn your ideas into images.</p>
+                </button>
+
+                <button class="explore-card" data-explore="video">
+                    <span>🎬</span>
+                    <h3>AI Video</h3>
+                    <p>Create and edit videos.</p>
+                </button>
+
+                <button class="explore-card" data-explore="coding">
+                    <span>💻</span>
+                    <h3>Coding</h3>
+                    <p>Build and understand code.</p>
+                </button>
+
+                <button class="explore-card" data-explore="productivity">
+                    <span>⚡</span>
+                    <h3>Productivity</h3>
+                    <p>Work smarter and save time.</p>
+                </button>
+
+                <button class="explore-card" data-explore="audio">
+                    <span>🎧</span>
+                    <h3>AI Audio</h3>
+                    <p>Explore voices and music tools.</p>
+                </button>
+
+                <button class="explore-card" data-explore="learning">
+                    <span>📚</span>
+                    <h3>Learning</h3>
+                    <p>Study and learn new skills.</p>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- AI COMPARISON -->
+        <section class="extra-section" id="compare">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MAKE A SMART CHOICE</p>
+                    <h2>Compare AI Assistants</h2>
+                </div>
+
+                <p>Choose your task and compare different AI assistants.</p>
+            </div>
+
+            <div class="comparison-panel">
+
+                <label for="compareTask">
+                    What do you want to use AI for?
+                </label>
+
+                <select id="compareTask">
+                    <option value="general">Everyday questions</option>
+                    <option value="study">Studying and learning</option>
+                    <option value="research">Research and information</option>
+                    <option value="writing">Writing and content</option>
+                    <option value="coding">Programming and coding</option>
+                    <option value="creative">Creative ideas</option>
+                </select>
+
+                <h3>Select AI assistants</h3>
+
+                <p class="compare-hint">
+                    Select at least two and a maximum of three assistants.
+                </p>
+
+                <div class="assistant-options" id="assistantOptions">
+
+                    <label><input type="checkbox" value="ChatGPT"> ChatGPT</label>
+                    <label><input type="checkbox" value="Claude"> Claude</label>
+                    <label><input type="checkbox" value="Google Gemini"> Gemini</label>
+                    <label><input type="checkbox" value="DeepSeek"> DeepSeek</label>
+                    <label><input type="checkbox" value="Kimi"> Kimi</label>
+                    <label><input type="checkbox" value="Perplexity"> Perplexity</label>
+                    <label><input type="checkbox" value="Microsoft Copilot"> Copilot</label>
+                    <label><input type="checkbox" value="Mistral Le Chat"> Mistral</label>
+
+                </div>
+
+                <button id="compareButton" class="compare-button">
+                    Compare Selected AI
+                </button>
+
+                <p id="compareMessage" class="compare-message" aria-live="polite"></p>
+
+                <div id="comparisonResults" class="comparison-results"></div>
+
+            </div>
+        </section>
+
+
+        <!-- ALL TOOLS DIRECTORY -->
         <section class="directory" id="tools">
+
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">THE DIRECTORY</p>
                     <h2>Find your next favourite tool</h2>
                 </div>
-                <p class="tool-count"><strong id="toolCount">0</strong> tools listed</p>
+
+                <p class="tool-count">
+                    <strong id="toolCount">0</strong> tools listed
+                </p>
             </div>
 
             <div class="search-wrap">
                 <span class="search-icon">⌕</span>
-                <input id="searchInput" type="search" placeholder="Search AI tools... e.g. ChatGPT, image, coding" autocomplete="off">
+
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search AI tools... e.g. ChatGPT, image, coding"
+                    autocomplete="off"
+                >
+
                 <kbd>SEARCH</kbd>
             </div>
 
             <div class="filters" id="filters">
+
                 <button class="filter active" data-category="all">✦ All tools</button>
                 <button class="filter" data-category="chat">💬 Chatbots</button>
                 <button class="filter" data-category="image">🎨 Image</button>
@@ -53,28 +207,95 @@
                 <button class="filter" data-category="productivity">⚡ Productivity</button>
                 <button class="filter" data-category="audio">🎧 Audio</button>
                 <button class="filter" data-category="learning">📚 Learning</button>
+
             </div>
 
             <div class="tools-grid" id="toolsGrid" aria-live="polite"></div>
-            <p class="empty-message" id="emptyMessage" hidden>No tools found. Try another search.</p>
+
+            <p class="empty-message" id="emptyMessage" hidden>
+                No tools found. Try another search.
+            </p>
+
         </section>
 
-        <section class="about" id="about">
-            <div class="about-symbol">✦</div>
-            <div>
-                <p class="eyebrow">ABOUT THIS PROJECT</p>
-                <h2>Your shortcut to the world of AI.</h2>
-                <p>AI Universe brings useful AI websites together in one simple directory. Choose a category, find a tool, and open its official website. Some tools may require an account or paid plan.</p>
+
+        <!-- ABOUT ME -->
+        <section class="extra-section about-me-section" id="about-me">
+
+            <div class="section-heading">
+                <p class="eyebrow">THE CREATOR</p>
+                <h2>About Me</h2>
+            </div>
+
+            <div class="about-me-card">
+
+                <div class="about-avatar">👨‍💻</div>
+
+                <div>
+                    <h3>Hi, I'm Abdul Hadi.</h3>
+
+                    <p>
+                        I'm a Software Engineering student interested in
+                        technology, artificial intelligence and web development.
+                    </p>
+
+                    <p>
+                        AI Universe is a project created to bring useful AI
+                        platforms together in one place. My goal is to make
+                        discovering and comparing AI tools easier for everyone.
+                    </p>
+
+                    <p>
+                        I'm continuously learning, experimenting with new
+                        technologies and improving this project.
+                    </p>
+
+                    <p class="about-signature">
+                        Built with curiosity. Powered by learning.
+                    </p>
+                </div>
+
             </div>
         </section>
+
+
+        <!-- ABOUT PROJECT -->
+        <section class="about" id="about">
+
+            <div class="about-symbol">✦</div>
+
+            <div>
+                <p class="eyebrow">ABOUT THIS PROJECT</p>
+
+                <h2>Your shortcut to the world of AI.</h2>
+
+                <p>
+                    AI Universe brings useful AI websites together in one
+                    simple directory. Choose a category, find a tool, compare
+                    assistants and open official websites. Some tools may
+                    require an account or paid plan.
+                </p>
+            </div>
+
+        </section>
+
     </main>
 
+
+    <!-- FOOTER -->
     <footer>
-        <a class="brand" href="#"><span class="brand-icon">✦</span> AI Universe</a>
+
+        <a class="brand" href="#">
+            <span class="brand-icon">✦</span> AI Universe
+        </a>
+
         <p>Made for curious minds. Always keep exploring.</p>
-        <a href="#tools">Back to top ↑</a>
+
+        <a href="#">Back to top ↑</a>
+
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
