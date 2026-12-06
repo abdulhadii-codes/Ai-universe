@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Compare AI assistants by task, strengths and limitations.">
+<title>Compare AI — AI Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body><div class="site-shell">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="index.html">Home</a><a href="directory.html">AI Directory</a><a class="active" href="compare.html">Compare AI</a><a href="explore.html">Explore</a><a href="about.html">About Me</a></nav><a class="nav-cta" href="directory.html">Browse tools ↗</a></header>
+<main>
+<section class="page-hero compact-hero"><div class="eyebrow">SIDE-BY-SIDE OVERVIEW</div><h1>Which AI fits<br><span class="gradient-text">your way of working?</span></h1><p>Choose what you want to do, select two or three assistants, and compare their general strengths and limitations.</p></section>
+<section class="compare-layout">
+  <div class="compare-builder panel">
+    <div class="step-label"><span>01</span> DEFINE YOUR TASK</div>
+    <label class="field-label" for="compareTask">What do you want help with?</label>
+    <select id="compareTask" class="task-select"><option value="general">Everyday questions and general tasks</option><option value="study">Studying and learning</option><option value="research">Research and long documents</option><option value="writing">Writing and editing</option><option value="coding">Coding and programming</option><option value="creative">Creative ideas and brainstorming</option></select>
+    <div class="step-label second-step"><span>02</span> SELECT ASSISTANTS</div>
+    <p class="field-hint">Choose at least two and no more than three.</p>
+    <div class="assistant-check-grid" id="assistantOptions">
+      <label class="assistant-option"><input type="checkbox" value="chatgpt" data-assistant="chatgpt"><span class="assistant-symbol">✳</span><span><b>ChatGPT</b><small>OpenAI</small></span></label>
+      <label class="assistant-option"><input type="checkbox" value="claude" data-assistant="claude"><span class="assistant-symbol">✴</span><span><b>Claude</b><small>Anthropic</small></span></label>
+      <label class="assistant-option"><input type="checkbox" value="gemini" data-assistant="gemini"><span class="assistant-symbol">✦</span><span><b>Gemini</b><small>Google</small></span></label>
+      <label class="assistant-option"><input type="checkbox" value="deepseek" data-assistant="deepseek"><span class="assistant-symbol">◉</span><span><b>DeepSeek</b><small>DeepSeek</small></span></label>
+      <label class="assistant-option"><input type="checkbox" value="kimi" data-assistant="kimi"><span class="assistant-symbol">🌙</span><span><b>Kimi</b><small>Moonshot AI</small></span></label>
+      <label class="assistant-option"><input type="checkbox" value="perplexity" data-assistant="perplexity"><span class="assistant-symbol">⌕</span><span><b>Perplexity</b><small>Perplexity AI</small></span></label>
+      <label class="assistant-option"><input type="checkbox" value="copilot" data-assistant="copilot"><span class="assistant-symbol">◈</span><span><b>Copilot</b><small>Microsoft</small></span></label>
+      <label class="assistant-option"><input type="checkbox" value="mistral" data-assistant="mistral"><span class="assistant-symbol">✺</span><span><b>Mistral Le Chat</b><small>Mistral AI</small></span></label>
+    </div>
+    <p class="form-message" id="compareMessage" aria-live="polite"></p>
+    <button class="btn btn-primary compare-submit" id="compareButton">Compare selected assistants <span>↗</span></button>
+  </div>
+  <aside class="compare-aside"><div class="aside-orbit">⇄</div><div class="eyebrow">A BETTER WAY TO CHOOSE</div><h3>Compare for your task, not just by hype.</h3><p>Different assistants are designed with different strengths. The best choice depends on what you're trying to accomplish.</p><div class="aside-tip"><b>Quick tip</b><span>Try the same prompt in each assistant to make your own practical comparison.</span></div></aside>
+</section>
+<section class="results-section" id="resultsSection"><div class="section-top"><div><div class="eyebrow">YOUR RESULTS</div><h2>Comparison overview</h2></div></div><div class="comparison-results" id="comparisonResults"><div class="results-placeholder"><span>⇄</span><h3>Your comparison will appear here.</h3><p>Select assistants above to see their general use cases, strengths and limitations.</p></div></div><p class="comparison-disclaimer">Note: This is an informational overview, not a live benchmark or objective ranking. AI capabilities, pricing and availability can change. Check each provider's official website for current details.</p></section>
+</main>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><p>Explore smarter. Create more. Keep learning.</p><span>© <span class="current-year"></span> AI Universe</span></footer>
+</div></body></html>
