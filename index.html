@@ -1,85 +1,259 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Universe — discover, explore and compare useful AI tools in one place.">
-  <title>AI Universe — Discover AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Universe helps you discover, explore and compare useful artificial intelligence tools in one place.">
+    <meta property="og:title" content="AI Universe">
+    <meta property="og:description" content="Discover, explore and compare AI tools.">
+    <meta property="og:type" content="website">
+
+    <title>AI Universe | Discover Artificial Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a>
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <nav class="nav-links">
-        <a class="active" href="index.html">Home</a>
+
+<header class="topbar">
+    <a href="index.html" class="brand">AI <span>UNIVERSE</span></a>
+
+    <button class="menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="site-navigation">
+        ☰
+    </button>
+
+    <nav class="nav-links" id="site-navigation">
+        <a href="index.html" class="active">Home</a>
         <a href="directory.html">AI Directory</a>
         <a href="compare.html">Compare AI</a>
         <a href="explore.html">Explore</a>
-        <a href="discover.html">Discover AI</a>
         <a href="about.html">About Me</a>
-      </nav>
-      <a class="nav-cta" href="directory.html">Explore tools <span>↗</span></a>
-    </header>
+    </nav>
 
-    <main>
-      <section class="hero home-hero">
+    <a href="directory.html" class="nav-cta">Explore Tools ↗</a>
+</header>
+
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="home-hero">
+
         <div class="hero-copy">
-          <div class="eyebrow"><span class="pulse-dot"></span> YOUR GATEWAY TO ARTIFICIAL INTELLIGENCE</div>
-          <h1>One universe.<br><span class="gradient-text">Endless AI possibilities.</span></h1>
-          <p class="hero-lead">Discover useful AI tools, explore new possibilities, and compare assistants before choosing the right one for your work.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="directory.html">Explore AI tools <span>↗</span></a>
-            <a class="btn btn-secondary" href="compare.html">Compare assistants</a>
-          </div>
-          <div class="hero-meta"><span>38 curated tools</span><i></i><span>7 categories</span><i></i><span>One simple directory</span></div>
+            <span class="eyebrow">YOUR GATEWAY TO ARTIFICIAL INTELLIGENCE</span>
+
+            <h1>
+                Explore The
+                <span>Universe</span>
+                Of AI
+            </h1>
+
+            <p>
+                Discover powerful AI tools, explore different possibilities
+                and compare platforms to find the right AI for your needs.
+                Everything you need, all in one place.
+            </p>
+
+            <div class="hero-actions">
+                <a href="directory.html" class="nav-cta">Explore AI Tools ↗</a>
+                <a href="compare.html" class="secondary-button">Compare AI</a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong id="homeToolCount">38</strong>
+                    <span>AI Tools</span>
+                </div>
+                <div>
+                    <strong id="homeCategoryCount">7</strong>
+                    <span>Categories</span>
+                </div>
+            </div>
         </div>
-        <div class="hero-visual" aria-label="Abstract AI universe illustration">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="planet planet-main">✳</div>
-          <div class="planet planet-small p-one">⌘</div><div class="planet planet-small p-two">◈</div><div class="planet planet-small p-three">✦</div>
-          <div class="visual-label label-top">DISCOVER <b>01</b></div>
-          <div class="visual-label label-bottom">CREATE <b>∞</b></div>
+
+        <div class="hero-visual">
+            <div class="hero-orbit">
+                <div class="orbit-core">AI</div>
+                <span class="orbit-item orbit-one">✦</span>
+                <span class="orbit-item orbit-two">◎</span>
+                <span class="orbit-item orbit-three">⌘</span>
+                <span class="orbit-item orbit-four">✧</span>
+            </div>
         </div>
-      </section>
 
-      <section class="stats-strip">
-        <div><strong>38</strong><small>AI platforms</small></div>
-        <div><strong>07</strong><small>Tool categories</small></div>
-        <div><strong>03</strong><small>Assistants per comparison</small></div>
-        <div><strong>∞</strong><small>Things to discover</small></div>
-      </section>
+    </section>
 
-      <section class="section-block">
-        <div class="section-top">
-          <div><div class="eyebrow">START EXPLORING</div><h2>Find your corner of AI.</h2><p class="section-lead">From everyday assistants to creative tools, jump straight into what you need.</p></div>
-          <a class="text-link" href="explore.html">View all categories ↗</a>
+
+    <!-- STATS -->
+    <section class="stats-strip">
+        <div>
+            <strong id="homeToolCountStats">38</strong>
+            <span>AI Tools</span>
         </div>
-        <div class="category-grid home-categories">
-          <a class="category-card" href="directory.html?category=chat"><span class="category-icon">✳</span><span class="category-number">01</span><h3>AI Chatbots</h3><p>Ask, learn, plan and brainstorm.</p><b>Explore category ↗</b></a>
-          <a class="category-card" href="directory.html?category=image"><span class="category-icon">▧</span><span class="category-number">02</span><h3>Image Generation</h3><p>Turn ideas into visual creations.</p><b>Explore category ↗</b></a>
-          <a class="category-card" href="directory.html?category=coding"><span class="category-icon">⌘</span><span class="category-number">03</span><h3>Coding</h3><p>Build, debug and develop faster.</p><b>Explore category ↗</b></a>
-          <a class="category-card" href="directory.html?category=productivity"><span class="category-icon">▤</span><span class="category-number">04</span><h3>Productivity</h3><p>Organise work and save time.</p><b>Explore category ↗</b></a>
+
+        <div>
+            <strong id="homeCategoryCountStats">7</strong>
+            <span>Categories</span>
         </div>
-      </section>
 
-      <section class="feature-band">
-        <div class="feature-copy"><div class="eyebrow">MAKE A SMARTER CHOICE</div><h2>Not sure which AI to use?</h2><p>Compare popular assistants side by side. Choose your task, select the tools you want to explore, and review their strengths and limitations.</p><a class="btn btn-primary" href="compare.html">Compare AI assistants ↗</a></div>
-        <div class="feature-mini-grid"><div><span>✳</span><b>Choose</b><small>Pick your task</small></div><div><span>⇄</span><b>Compare</b><small>Review differences</small></div><div><span>↗</span><b>Explore</b><small>Visit the platform</small></div></div>
-      </section>
+        <div>
+            <strong>24/7</strong>
+            <span>Explore Anytime</span>
+        </div>
 
-      <section class="section-block about-preview">
-        <div class="about-preview-mark">AH<span>.</span></div>
-        <div><div class="eyebrow">BEHIND THE PROJECT</div><h2>Built by a curious mind.</h2><p class="section-lead">I'm Abdul Hadi, a Software Engineering student interested in technology, AI and building useful digital experiences. AI Universe is a learning project that brings helpful AI platforms together.</p><a class="text-link" href="about.html">More about me ↗</a></div>
-      </section>
-    </main>
+        <div>
+            <strong>∞</strong>
+            <span>Possibilities</span>
+        </div>
+    </section>
 
-    <footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span><span>AI <b>UNIVERSE</b></span></a><p>Explore smarter. Create more. Keep learning.</p><span>© <span class="current-year"></span> AI Universe</span></footer>
-  </div>
+
+    <!-- CATEGORIES -->
+    <section class="section-block">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">FIND WHAT YOU NEED</span>
+                <h2>Explore AI Categories</h2>
+            </div>
+
+            <a href="explore.html">View All Categories ↗</a>
+        </div>
+
+        <div class="category-grid">
+
+            <a href="directory.html?category=chat" class="category-card">
+                <span>💬</span>
+                <h3>Chat AI</h3>
+                <p>AI assistants, conversations and research.</p>
+            </a>
+
+            <a href="directory.html?category=image" class="category-card">
+                <span>🎨</span>
+                <h3>Image AI</h3>
+                <p>Create and edit images with AI.</p>
+            </a>
+
+            <a href="directory.html?category=video" class="category-card">
+                <span>🎬</span>
+                <h3>Video AI</h3>
+                <p>Explore AI video creation tools.</p>
+            </a>
+
+            <a href="directory.html?category=coding" class="category-card">
+                <span>💻</span>
+                <h3>Coding AI</h3>
+                <p>Build, write and understand code.</p>
+            </a>
+
+            <a href="directory.html?category=productivity" class="category-card">
+                <span>⚡</span>
+                <h3>Productivity</h3>
+                <p>Work smarter and save time.</p>
+            </a>
+
+            <a href="directory.html?category=audio" class="category-card">
+                <span>🎧</span>
+                <h3>Audio AI</h3>
+                <p>Generate voices, music and audio.</p>
+            </a>
+
+            <a href="directory.html?category=learning" class="category-card">
+                <span>📚</span>
+                <h3>Learning AI</h3>
+                <p>Learn new skills and understand concepts.</p>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- COMPARISON FEATURE -->
+    <section class="feature-band">
+
+        <div>
+            <span class="eyebrow">MAKE A SMARTER CHOICE</span>
+            <h2>Which AI Is Actually Better?</h2>
+
+            <p>
+                Compare different AI assistants based on your task.
+                Explore their strengths and limitations before choosing.
+            </p>
+
+            <a href="compare.html" class="nav-cta">Compare AI Tools ↗</a>
+        </div>
+
+        <div class="feature-icon">⚖️</div>
+
+    </section>
+
+
+    <!-- EXPLORE FEATURE -->
+    <section class="section-block">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">GO BEYOND THE DIRECTORY</span>
+                <h2>Discover Something New</h2>
+                <p>Explore AI possibilities, categories and useful tools.</p>
+            </div>
+        </div>
+
+        <div class="explore-home-grid">
+
+            <a href="explore.html" class="explore-home-card">
+                <span>🌌</span>
+                <h3>Explore AI Universe</h3>
+                <p>Discover different areas of artificial intelligence.</p>
+                <strong>Start Exploring ↗</strong>
+            </a>
+
+            <a href="directory.html" class="explore-home-card">
+                <span>🔎</span>
+                <h3>Find AI Tools</h3>
+                <p>Search through the growing AI tools collection.</p>
+                <strong>Browse Directory ↗</strong>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT PREVIEW -->
+    <section class="about-preview">
+
+        <div>
+            <span class="eyebrow">ABOUT THE PROJECT</span>
+            <h2>One Universe. Endless AI Possibilities.</h2>
+
+            <p>
+                AI Universe is a project designed to make discovering
+                artificial intelligence tools easier. Explore platforms,
+                compare assistants and find tools for your everyday needs.
+            </p>
+
+            <a href="about.html">Learn More About This Project ↗</a>
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <p>© <span id="year"></span> AI Universe. Built to explore AI.</p>
+    <p>Discover. Compare. Explore.</p>
+</footer>
+
 </body>
 </html>
