@@ -2,207 +2,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Compare popular AI assistants by their strengths, limitations and best use cases.">
-    <meta name="theme-color" content="#090812">
-    <title>Compare AI Tools | AI Universe</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080711">
+  <meta name="description" content="Compare AI assistants according to your needs with the AI Universe comparison lab.">
+  <title>Compare AI | AI Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-<div class="site-shell">
+  <div class="ambient ambient-one"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">AI</span><span>AI <strong>UNIVERSE</strong></span></a>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="site-navigation">
+      <a href="index.html">Home</a><a href="directory.html">AI Directory</a><a class="active" href="compare.html">Compare</a><a href="explore.html">Explore</a><a href="discover.html">Discover AI</a><a href="about.html">About</a>
+    </nav>
+    <a class="nav-cta" href="directory.html">Browse tools ↗</a>
+  </header>
 
-    <header class="topbar">
-        <a href="index.html" class="brand">
-            <span class="brand-mark">✦</span>
-            AI <b>Universe</b>
-        </a>
+  <main>
+    <section class="page-hero">
+      <span class="eyebrow"><span class="status-dot"></span> THE COMPARISON LAB</span>
+      <h1>Find your <span class="gradient-text">best fit.</span></h1>
+      <p>Choose your assistants. Select your task. Compare what matters to you.</p>
+    </section>
 
-        <button class="menu-toggle" type="button"
-            aria-label="Toggle navigation"
-            aria-expanded="false"
-            aria-controls="site-navigation">☰</button>
+    <section class="compare-layout">
+      <div class="panel compare-builder">
+        <div class="panel-heading"><span class="step-label">01 / YOUR TASK</span><h2>What do you want to do?</h2><p>Choose the task that matters most.</p></div>
+        <select class="task-select" aria-label="Choose a task">
+          <option value="general">General assistance</option>
+          <option value="writing">Writing and creativity</option>
+          <option value="coding">Programming and coding</option>
+          <option value="research">Research and information</option>
+          <option value="learning">Learning and explanations</option>
+          <option value="reasoning">Reasoning and problem solving</option>
+        </select>
 
-        <nav class="nav-links" id="site-navigation">
-            <a href="index.html">Home</a>
-            <a href="directory.html">AI Directory</a>
-            <a href="compare.html" class="active">Compare AI</a>
-            <a href="explore.html">Explore</a>
-            <a href="about.html">About Me</a>
-        </nav>
+        <div class="panel-heading assistant-heading"><span class="step-label">02 / YOUR ASSISTANTS</span><h2>Select AI assistants</h2><p>Select at least two assistants to compare.</p></div>
+        <div class="assistant-check-grid">
+          <label class="assistant-option"><input type="checkbox" value="ChatGPT"><span class="assistant-symbol">✦</span><span>ChatGPT</span></label>
+          <label class="assistant-option"><input type="checkbox" value="Claude"><span class="assistant-symbol">◈</span><span>Claude</span></label>
+          <label class="assistant-option"><input type="checkbox" value="Gemini"><span class="assistant-symbol">✧</span><span>Gemini</span></label>
+          <label class="assistant-option"><input type="checkbox" value="DeepSeek"><span class="assistant-symbol">⌘</span><span>DeepSeek</span></label>
+          <label class="assistant-option"><input type="checkbox" value="Kimi"><span class="assistant-symbol">☾</span><span>Kimi</span></label>
+          <label class="assistant-option"><input type="checkbox" value="Perplexity"><span class="assistant-symbol">⌕</span><span>Perplexity</span></label>
+          <label class="assistant-option"><input type="checkbox" value="Microsoft Copilot"><span class="assistant-symbol">▦</span><span>Copilot</span></label>
+          <label class="assistant-option"><input type="checkbox" value="Mistral Le Chat"><span class="assistant-symbol">✳</span><span>Mistral</span></label>
+        </div>
+        <p class="form-message" aria-live="polite">Select at least two assistants to begin.</p>
+        <button class="btn btn-primary compare-submit" type="button">Compare selected assistants ↗</button>
+      </div>
 
-        <a href="directory.html" class="nav-cta">Explore AI Tools →</a>
-    </header>
+      <aside class="panel compare-aside">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2>Your task.<br>Your criteria.</h2>
+        <div class="guidance-item"><span>01</span><div><strong>Choose a task</strong><p>Pick the kind of work you want help with.</p></div></div>
+        <div class="guidance-item"><span>02</span><div><strong>Select assistants</strong><p>Choose the AI tools you want to evaluate.</p></div></div>
+        <div class="guidance-item"><span>03</span><div><strong>Review the differences</strong><p>Explore strengths, limitations and useful contexts.</p></div></div>
+        <div class="comparison-note"><strong>Remember</strong><p>There is no universal winner. Results can vary by model version, prompt, subscription and task.</p></div>
+      </aside>
+    </section>
 
-    <main>
-        <section class="page-hero compact-hero">
-            <span class="eyebrow">MAKE A SMARTER CHOICE</span>
-            <h1>Compare <span class="gradient-text">AI Tools</span></h1>
-            <p>
-                Choose the AI assistants you want to compare. See what each
-                one is good at and decide which suits your task.
-            </p>
-        </section>
+    <section class="results-section">
+      <div class="section-heading"><div><span class="eyebrow">YOUR RESULTS</span><h2>Comparison <span class="gradient-text">results.</span></h2></div></div>
+      <div class="comparison-results">
+        <div class="results-placeholder"><span>✧</span><h3>Your comparison starts here.</h3><p>Select at least two assistants and press the compare button.</p></div>
+      </div>
+    </section>
+  </main>
 
-        <section class="compare-layout">
-
-            <div class="panel compare-builder">
-
-                <div class="step-label">
-                    <span>01</span>
-                    CHOOSE YOUR TASK
-                </div>
-
-                <label class="field-label" for="taskSelect">
-                    What do you want to use AI for?
-                </label>
-
-                <select class="task-select" id="taskSelect">
-                    <option value="general">General assistance</option>
-                    <option value="writing">Writing and content</option>
-                    <option value="coding">Programming and coding</option>
-                    <option value="research">Research and information</option>
-                    <option value="learning">Learning and studying</option>
-                    <option value="reasoning">Reasoning and problem solving</option>
-                </select>
-
-                <div class="second-step">
-                    <div class="step-label">
-                        <span>02</span>
-                        SELECT AI ASSISTANTS
-                    </div>
-
-                    <p class="field-hint">
-                        Select at least 2 and no more than 3 assistants.
-                    </p>
-
-                    <div class="assistant-check-grid">
-
-                        <label class="assistant-option">
-                            <input type="checkbox" value="ChatGPT">
-                            <span class="assistant-symbol">🤖</span>
-                            <span><b>ChatGPT</b><small>OpenAI</small></span>
-                        </label>
-
-                        <label class="assistant-option">
-                            <input type="checkbox" value="Claude">
-                            <span class="assistant-symbol">🧠</span>
-                            <span><b>Claude</b><small>Anthropic</small></span>
-                        </label>
-
-                        <label class="assistant-option">
-                            <input type="checkbox" value="Gemini">
-                            <span class="assistant-symbol">✨</span>
-                            <span><b>Gemini</b><small>Google</small></span>
-                        </label>
-
-                        <label class="assistant-option">
-                            <input type="checkbox" value="DeepSeek">
-                            <span class="assistant-symbol">🌊</span>
-                            <span><b>DeepSeek</b><small>DeepSeek</small></span>
-                        </label>
-
-                        <label class="assistant-option">
-                            <input type="checkbox" value="Kimi">
-                            <span class="assistant-symbol">🌙</span>
-                            <span><b>Kimi</b><small>Moonshot AI</small></span>
-                        </label>
-
-                        <label class="assistant-option">
-                            <input type="checkbox" value="Perplexity">
-                            <span class="assistant-symbol">🔎</span>
-                            <span><b>Perplexity</b><small>Perplexity AI</small></span>
-                        </label>
-
-                        <label class="assistant-option">
-                            <input type="checkbox" value="Microsoft Copilot">
-                            <span class="assistant-symbol">Ⓜ️</span>
-                            <span><b>Copilot</b><small>Microsoft</small></span>
-                        </label>
-
-                        <label class="assistant-option">
-                            <input type="checkbox" value="Mistral Le Chat">
-                            <span class="assistant-symbol">🌀</span>
-                            <span><b>Mistral Le Chat</b><small>Mistral AI</small></span>
-                        </label>
-
-                    </div>
-                </div>
-
-                <p class="form-message" aria-live="polite"></p>
-
-                <button type="button" class="btn btn-primary compare-submit">
-                    Compare Selected AI Tools →
-                </button>
-
-            </div>
-
-            <aside class="compare-aside">
-                <div class="aside-orbit">✦</div>
-                <span class="eyebrow">A QUICK TIP</span>
-                <h3>Which AI is actually better?</h3>
-                <p>
-                    There is no single AI that wins every task. One may be
-                    better for writing, while another may suit research or
-                    coding more effectively.
-                </p>
-
-                <div class="aside-tip">
-                    <b>Compare fairly</b>
-                    <span>
-                        Give each assistant the same prompt and compare
-                        accuracy, clarity, usefulness and results.
-                    </span>
-                </div>
-            </aside>
-
-        </section>
-
-        <section class="results-section">
-            <div class="section-top">
-                <div>
-                    <span class="eyebrow">YOUR RESULTS</span>
-                    <h2>AI Comparison Results</h2>
-                    <p class="section-lead">
-                        Your selected assistants will appear here.
-                    </p>
-                </div>
-            </div>
-
-            <div class="comparison-results" aria-live="polite">
-                <div class="results-placeholder">
-                    <span>⚖️</span>
-                    <h3>Ready to compare?</h3>
-                    <p>
-                        Select your task and at least two AI assistants
-                        above to see their comparison.
-                    </p>
-                </div>
-            </div>
-
-            <p class="comparison-disclaimer">
-                Comparisons are general guidance, not live benchmark results.
-                AI capabilities, model versions and pricing can change.
-                Always test important tasks yourself.
-            </p>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <a href="index.html" class="brand">
-            <span class="brand-mark">✦</span>
-            AI <b>Universe</b>
-        </a>
-        <p>Explore. Compare. Discover AI.</p>
-        <span>© <span id="year"></span> AI Universe</span>
-    </footer>
-
-</div>
+  <footer class="footer">
+    <a class="brand" href="index.html"><span class="brand-mark">AI</span><span>AI <strong>UNIVERSE</strong></span></a>
+    <p>Explore intelligence. Discover possibilities.</p>
+    <span>© <span id="year"></span> AI Universe</span>
+  </footer>
 </body>
 </html>
